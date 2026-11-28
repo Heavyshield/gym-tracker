@@ -36,9 +36,15 @@ user, working copy in the browser, pure-function modules with tests, schema vali
   > target + 150) > weight_behind > too_hard (< 70 % easy) > protein_low (< 80 %) > run_behind > strength
   (e1RM stalled 3 sessions / strength target behind) > load_low > keep. Next 2 rules = "autres signaux".
   Shown at the top of Progrès and at the top of "Copier pour Claude".
-- [ ] later, if the user agrees: next-load suggestion (double progression), meal photo estimate through the user's
-  own Cloudflare Worker (Anthropic key as a Worker secret, ~1 cent / photo, user confirms each estimate),
-  Strava bulk CSV import (Strava API needs OAuth: the user said no OAuth).
+- [ ] later, if the user agrees: next-load suggestion (double progression), Strava bulk CSV import (Strava API
+  needs OAuth: the user said no OAuth).
+- Meal photos, decided 2026-11-28: KEEP AS IS (favourites one-tap, photo kept on the device, kcal typed). Judge
+  after one real week with the logging-speed table. Rejected as too convoluted: a PC helper running `claude -p`
+  on the subscription (clip-farmer style) + Cloudflare tunnel. Not chosen yet: API key in a Cloudflare Worker.
+  Candidate for later ("wake the Claude app"): a "Analyser avec Claude" button that shares the photo + a fixed
+  prompt to the Claude app (navigator.share with the image file: Android share sheet -> Claude app; on desktop,
+  open claude.ai/new with the prompt and let the user drop the photo), Claude answers one line
+  `plat | kcal | protéines g`, and a "Coller la réponse" button parses it into the meal form. No key, no cost.
 
 ## The user's profile and targets (PRIVATE)
 Read `private/profile.md` first if it exists (git-ignored): agreed targets, equipment, schedule, body data.
