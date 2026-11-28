@@ -1,0 +1,38 @@
+# --- Claude Code workspace: local only, never published ---
+.claude/
+
+# --- Personal health data: never published ---
+# data/gym-tracker.json holds FAKE sample data only. Real data lives on Google Drive
+# and in private/ on this computer.
+private/
+real-data/
+*.local.json
+*.private.json
+gym-tracker (*).json
+# Exports (Strava, Garmin, food apps) and photos. Test fixtures are the only exports allowed.
+*.csv
+*.fit
+*.gpx
+*.tcx
+*.xlsx
+*.pdf
+*.jpg
+*.jpeg
+*.heic
+*.png
+!tests/fixtures/*.csv
+!tests/fixtures/*.gpx
+
+# --- Secrets ---
+.env
+.env.*
+*secret*
+*credentials*
+*.key
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/

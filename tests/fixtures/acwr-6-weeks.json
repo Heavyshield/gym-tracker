@@ -1,0 +1,38 @@
+{
+  "description": "6 weeks of sessions, Mon 2027-01-04 to Sun 2027-02-14. Load = minutes x RPE. Weeks 1-5: Mon run 40x5=200, Wed gym 50x6=300, Fri run 40x5=200, Sun run 60x5=300 -> 1000 / week. Week 6 (spike): Mon run 80x5=400, Tue gym 300, Wed gym 300, Fri run 60x5=300, Sun run 300 -> 1600.",
+  "hand_checked": [
+    { "end": "2027-01-30", "note": "only 27 days of history -> null", "ratio": null },
+    { "end": "2027-01-31", "note": "end of week 4: acute 1000, chronic 4000/4 = 1000", "acute": 1000, "chronic": 1000, "ratio": 1.0, "zone": "ok" },
+    { "end": "2027-02-07", "note": "end of week 5: acute 1000, chronic 1000", "acute": 1000, "chronic": 1000, "ratio": 1.0, "zone": "ok" },
+    { "end": "2027-02-10", "note": "Wed week 6: acute 02-04..02-10 = Fri 200 + Sun 300 + Mon 400 + Tue 300 + Wed 300 = 1500; chronic 01-14..02-10 = (Fri 200 + Sun 300 of week 2) + 3 x 1000 + 1000 = 4500 / 4 = 1125; 1500 / 1125 = 1.3333", "acute": 1500, "chronic": 1125, "ratio": 1.3333333333333333, "zone": "high" },
+    { "end": "2027-02-14", "note": "end of week 6: acute 1600, chronic (1000 x 3 + 1600) / 4 = 1150; 1600 / 1150 = 1.3913", "acute": 1600, "chronic": 1150, "ratio": 1.391304347826087, "zone": "high" },
+    { "end": "2027-02-14", "coupled": false, "note": "uncoupled: chronic = weeks 3-5 = 3000 / 3 = 1000; 1600 / 1000 = 1.6", "acute": 1600, "chronic": 1000, "ratio": 1.6, "zone": "high" }
+  ],
+  "sessions": [
+    { "date": "2027-01-04", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-06", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-01-08", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-10", "kind": "run", "minutes": 60, "rpe": 5 },
+    { "date": "2027-01-11", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-13", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-01-15", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-17", "kind": "run", "minutes": 60, "rpe": 5 },
+    { "date": "2027-01-18", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-20", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-01-22", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-24", "kind": "run", "minutes": 60, "rpe": 5 },
+    { "date": "2027-01-25", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-27", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-01-29", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-01-31", "kind": "run", "minutes": 60, "rpe": 5 },
+    { "date": "2027-02-01", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-02-03", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-02-05", "kind": "run", "minutes": 40, "rpe": 5 },
+    { "date": "2027-02-07", "kind": "run", "minutes": 60, "rpe": 5 },
+    { "date": "2027-02-08", "kind": "run", "minutes": 80, "rpe": 5 },
+    { "date": "2027-02-09", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-02-10", "kind": "strength", "minutes": 50, "rpe": 6 },
+    { "date": "2027-02-12", "kind": "run", "minutes": 60, "rpe": 5 },
+    { "date": "2027-02-14", "kind": "run", "minutes": 60, "rpe": 5 }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gym-tracker.schema.json",
+  "title": "gym-tracker.json (the one data file, on Google Drive)",
+  "type": "object",
+  "required": ["format", "schema_version", "revision", "updated_at", "sample_data", "profile", "settings", "targets", "exercises", "sessions", "body", "meals", "meal_templates", "changelog"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "gym-tracker/1" },
+    "schema_version": { "const": 1 },
+    "revision": { "type": "integer", "minimum": 0 },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "sample_data": { "type": "boolean" },
+    "profile": {
+      "type": "object",
+      "required": ["sex", "height_cm", "start_date", "goal_date"],
+      "additionalProperties": false,
+      "properties": {
+        "sex": { "enum": ["m", "f"] },
+        "height_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "birth_date": { "type": "string", "format": "date" },
+        "start_date": { "type": "string", "format": "date" },
+        "goal_date": { "type": "string", "format": "date" }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": ["easy_max_rpe", "acwr_high", "benchmark", "nutrition"],
+      "additionalProperties": false,
+      "properties": {
+        "easy_max_rpe": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "acwr_high": { "type": "number", "exclusiveMinimum": 0 },
+        "home_max_kg": { "type": "number", "minimum": 0 },
+        "auto_targets": { "type": "object", "additionalProperties": { "$ref": "#/$defs/auto_rule" } },
+        "benchmark": {
+          "type": "object", "required": ["anchor", "every_days"], "additionalProperties": false,
+          "properties": { "anchor": { "type": "string", "format": "date" }, "every_days": { "type": "integer", "minimum": 7 } }
+        },
+        "nutrition": {
+          "type": "object", "required": ["kcal_start", "protein_g"], "additionalProperties": false,
+          "properties": {
+            "kcal_start": { "type": "number", "exclusiveMinimum": 0 },
+            "protein_g": { "type": "number", "minimum": 0 },
+            "activity_factor": { "type": "number", "exclusiveMinimum": 1 },
+            "max_deficit_kcal": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "targets": { "type": "array", "items": { "$ref": "#/$defs/target" } },
+    "exercises": { "type": "array", "items": { "$ref": "#/$defs/exercise" } },
+    "sessions": { "type": "array", "items": { "$ref": "#/$defs/session" } },
+    "body": { "type": "array", "items": { "$ref": "#/$defs/body" } },
+    "meals": { "type": "array", "items": { "$ref": "#/$defs/meal" } },
+    "meal_templates": { "type": "array", "items": { "$ref": "#/$defs/meal_template" } },
+    "changelog": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "auto_rule": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "delta": { "type": "number" }, "ratio": { "type": "number", "exclusiveMinimum": 0 } }
+    },
+    "point": {
+      "type": "object", "required": ["date", "value"], "additionalProperties": false,
+      "properties": { "date": { "type": "string", "format": "date" }, "value": { "type": ["number", "null"] } }
+    },
+    "target": {
+      "type": "object",
+      "required": ["id", "label", "metric", "unit", "direction", "start", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1 },
+        "metric": { "type": "string", "pattern": "^(weight_kg|waist_cm|run_5k_s|e1rm:[a-z0-9-]+|reps:[a-z0-9-]+)$" },
+        "unit": { "enum": ["kg", "cm", "s", "reps"] },
+        "direction": { "enum": ["down", "up"] },
+        "start": { "$ref": "#/$defs/point" },
+        "target": { "$ref": "#/$defs/point" },
+        "tolerance": { "type": "number", "minimum": 0 },
+        "auto": { "$ref": "#/$defs/auto_rule" },
+        "note": { "type": "string" }
+      }
+    },
+    "exercise": {
+      "type": "object", "required": ["id", "name", "kind", "place"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["weighted", "bodyweight", "timed"] },
+        "place": { "enum": ["home", "gym", "both"] },
+        "increment_kg": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "set": {
+      "type": "object", "required": ["exercise", "reps", "load"], "additionalProperties": false,
+      "properties": {
+        "exercise": { "$ref": "#/$defs/id" },
+        "reps": { "type": "integer", "minimum": 1 },
+        "load": { "type": "number", "minimum": 0 },
+        "log_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "session": {
+      "type": "object", "required": ["id", "date", "kind", "minutes", "rpe"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "date": { "type": "string", "format": "date" },
+        "kind": { "enum": ["run", "strength", "mobility"] },
+        "minutes": { "type": "number", "exclusiveMinimum": 0 },
+        "rpe": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "benchmark": { "type": "boolean" },
+        "run": {
+          "type": "object", "required": ["km", "seconds"], "additionalProperties": false,
+          "properties": { "km": { "type": "number", "exclusiveMinimum": 0 }, "seconds": { "type": "number", "exclusiveMinimum": 0 } }
+        },
+        "sets": { "type": "array", "items": { "$ref": "#/$defs/set" } },
+        "notes": { "type": "string" },
+        "log_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "body": {
+      "type": "object", "required": ["id", "date"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "date": { "type": "string", "format": "date" },
+        "weight_kg": { "type": "number", "exclusiveMinimum": 0 },
+        "waist_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "benchmark": { "type": "boolean" },
+        "log_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "meal": {
+      "type": "object", "required": ["id", "date", "label", "kcal"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "date": { "type": "string", "format": "date" },
+        "label": { "type": "string", "minLength": 1 },
+        "kcal": { "type": "number", "minimum": 0 },
+        "protein_g": { "type": "number", "minimum": 0 },
+        "template": { "$ref": "#/$defs/id" },
+        "photo": { "type": "boolean" },
+        "log_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "meal_template": {
+      "type": "object", "required": ["id", "label", "kcal"], "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string", "minLength": 1 },
+        "kcal": { "type": "number", "minimum": 0 },
+        "protein_g": { "type": "number", "minimum": 0 }
+      }
+    },
+    "change": {
+      "type": "object", "required": ["date", "action", "target", "author"], "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "format": "date-time" },
+        "action": { "enum": ["add", "edit", "remove"] },
+        "target": { "type": "string" },
+        "field": { "type": "string" },
+        "old": {},
+        "new": {},
+        "author": { "enum": ["user", "claude"] },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

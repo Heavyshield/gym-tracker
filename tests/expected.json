@@ -1,0 +1,87 @@
+{
+  "generated_by": "tests/compute_expected.py",
+  "epley": [
+    {
+      "load": 100,
+      "reps": 5,
+      "e1rm": 116.6667
+    },
+    {
+      "load": 60,
+      "reps": 8,
+      "e1rm": 76.0
+    },
+    {
+      "load": 20,
+      "reps": 10,
+      "e1rm": 26.6667
+    },
+    {
+      "load": 80,
+      "reps": 1,
+      "e1rm": 80.0
+    }
+  ],
+  "riegel": [
+    {
+      "t1": 1500,
+      "d1": 5,
+      "d2": 10,
+      "t2": 3127.3973
+    },
+    {
+      "t1": 3127.4,
+      "d1": 10,
+      "d2": 21.0975,
+      "t2": 6900.305
+    }
+  ],
+  "acwr": [
+    {
+      "end": "2027-01-30",
+      "coupled": true,
+      "ratio": null
+    },
+    {
+      "end": "2027-01-31",
+      "coupled": true,
+      "acute": 1000,
+      "chronic": 1000.0,
+      "ratio": 1.0
+    },
+    {
+      "end": "2027-02-07",
+      "coupled": true,
+      "acute": 1000,
+      "chronic": 1000.0,
+      "ratio": 1.0
+    },
+    {
+      "end": "2027-02-10",
+      "coupled": true,
+      "acute": 1500,
+      "chronic": 1125.0,
+      "ratio": 1.3333333333333333
+    },
+    {
+      "end": "2027-02-14",
+      "coupled": true,
+      "acute": 1600,
+      "chronic": 1150.0,
+      "ratio": 1.391304347826087
+    },
+    {
+      "end": "2027-02-14",
+      "coupled": false,
+      "acute": 1600,
+      "chronic": 1000.0,
+      "ratio": 1.6
+    }
+  ],
+  "tdee": {
+    "tdee": 2715.0,
+    "meanIntake": 2125.0,
+    "slopeKgPerWeek": -0.5364,
+    "loggedDays": 18.0
+  }
+}

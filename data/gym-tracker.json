@@ -1,0 +1,2435 @@
+{
+  "format": "gym-tracker/1",
+  "schema_version": 1,
+  "revision": 1,
+  "updated_at": "2026-11-28T17:00:00Z",
+  "sample_data": true,
+  "profile": {
+    "sex": "m",
+    "height_cm": 178,
+    "start_date": "2026-10-26",
+    "goal_date": "2027-06-21"
+  },
+  "settings": {
+    "easy_max_rpe": 4,
+    "acwr_high": 1.3,
+    "home_max_kg": 26,
+    "benchmark": {
+      "anchor": "2026-10-31",
+      "every_days": 28
+    },
+    "nutrition": {
+      "kcal_start": 2500,
+      "protein_g": 160,
+      "activity_factor": 1.55,
+      "max_deficit_kcal": 750
+    }
+  },
+  "targets": [
+    {
+      "id": "poids",
+      "label": "Poids",
+      "metric": "weight_kg",
+      "unit": "kg",
+      "direction": "down",
+      "start": {
+        "date": "2026-10-26",
+        "value": 88
+      },
+      "target": {
+        "date": "2027-06-21",
+        "value": 80
+      },
+      "tolerance": 0.5
+    },
+    {
+      "id": "taille",
+      "label": "Tour de taille",
+      "metric": "waist_cm",
+      "unit": "cm",
+      "direction": "down",
+      "start": {
+        "date": "2026-10-26",
+        "value": 98
+      },
+      "target": {
+        "date": "2027-06-21",
+        "value": 90
+      },
+      "tolerance": 1
+    },
+    {
+      "id": "5km",
+      "label": "5 km",
+      "metric": "run_5k_s",
+      "unit": "s",
+      "direction": "down",
+      "start": {
+        "date": "2026-10-26",
+        "value": 1860
+      },
+      "target": {
+        "date": "2027-06-21",
+        "value": 1560
+      },
+      "tolerance": 15
+    },
+    {
+      "id": "squat",
+      "label": "Squat 1RM estimé",
+      "metric": "e1rm:squat-barre",
+      "unit": "kg",
+      "direction": "up",
+      "start": {
+        "date": "2026-10-26",
+        "value": 80
+      },
+      "target": {
+        "date": "2027-06-21",
+        "value": 110
+      },
+      "tolerance": 2
+    },
+    {
+      "id": "pompes",
+      "label": "Pompes max",
+      "metric": "reps:pompes",
+      "unit": "reps",
+      "direction": "up",
+      "start": {
+        "date": "2026-10-26",
+        "value": 18
+      },
+      "target": {
+        "date": "2027-06-21",
+        "value": 40
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "squat-barre",
+      "name": "Squat (barre)",
+      "kind": "weighted",
+      "place": "gym",
+      "increment_kg": 2.5
+    },
+    {
+      "id": "developpe-couche",
+      "name": "Développé couché",
+      "kind": "weighted",
+      "place": "gym",
+      "increment_kg": 2.5
+    },
+    {
+      "id": "souleve-de-terre",
+      "name": "Soulevé de terre",
+      "kind": "weighted",
+      "place": "gym",
+      "increment_kg": 5
+    },
+    {
+      "id": "developpe-militaire",
+      "name": "Développé militaire",
+      "kind": "weighted",
+      "place": "both",
+      "increment_kg": 2
+    },
+    {
+      "id": "rowing-barre",
+      "name": "Rowing barre",
+      "kind": "weighted",
+      "place": "both",
+      "increment_kg": 2
+    },
+    {
+      "id": "tractions",
+      "name": "Tractions",
+      "kind": "bodyweight",
+      "place": "gym"
+    },
+    {
+      "id": "squat-gobelet",
+      "name": "Squat gobelet (haltère)",
+      "kind": "weighted",
+      "place": "home",
+      "increment_kg": 1
+    },
+    {
+      "id": "fentes-bulgares",
+      "name": "Fentes bulgares (haltères)",
+      "kind": "weighted",
+      "place": "home",
+      "increment_kg": 1
+    },
+    {
+      "id": "developpe-halteres",
+      "name": "Développé couché haltères",
+      "kind": "weighted",
+      "place": "home",
+      "increment_kg": 1
+    },
+    {
+      "id": "rowing-haltere",
+      "name": "Rowing haltère",
+      "kind": "weighted",
+      "place": "home",
+      "increment_kg": 1
+    },
+    {
+      "id": "souleve-roumain",
+      "name": "Soulevé de terre roumain",
+      "kind": "weighted",
+      "place": "both",
+      "increment_kg": 2
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Hip thrust",
+      "kind": "weighted",
+      "place": "both",
+      "increment_kg": 2
+    },
+    {
+      "id": "pompes",
+      "name": "Pompes",
+      "kind": "bodyweight",
+      "place": "both"
+    },
+    {
+      "id": "dips-banc",
+      "name": "Dips sur banc",
+      "kind": "bodyweight",
+      "place": "home"
+    },
+    {
+      "id": "gainage",
+      "name": "Gainage (secondes)",
+      "kind": "timed",
+      "place": "both"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s-sample-001",
+      "date": "2026-10-26",
+      "kind": "run",
+      "minutes": 40.2,
+      "rpe": 3,
+      "run": {
+        "km": 5.99,
+        "seconds": 2413
+      },
+      "log_ms": 13679
+    },
+    {
+      "id": "s-sample-002",
+      "date": "2026-10-27",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 70.0,
+          "log_ms": 7597
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 70.0,
+          "log_ms": 4628
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 70.0,
+          "log_ms": 8865
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 55.0,
+          "log_ms": 8323
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 55.0,
+          "log_ms": 8745
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 55.0,
+          "log_ms": 7464
+        },
+        {
+          "exercise": "pompes",
+          "reps": 15,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 11436
+    },
+    {
+      "id": "s-sample-003",
+      "date": "2026-10-28",
+      "kind": "strength",
+      "minutes": 35,
+      "rpe": 6,
+      "sets": [
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    },
+    {
+      "id": "s-sample-004",
+      "date": "2026-10-29",
+      "kind": "run",
+      "minutes": 49.1,
+      "rpe": 3,
+      "run": {
+        "km": 7.34,
+        "seconds": 2948
+      },
+      "log_ms": 16803
+    },
+    {
+      "id": "s-sample-005",
+      "date": "2026-10-30",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 70.0,
+          "log_ms": 4907
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 70.0,
+          "log_ms": 3827
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 70.0,
+          "log_ms": 6113
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 55.0,
+          "log_ms": 5277
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 55.0,
+          "log_ms": 6714
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 55.0,
+          "log_ms": 8207
+        },
+        {
+          "exercise": "pompes",
+          "reps": 15,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 14833
+    },
+    {
+      "id": "s-sample-006",
+      "date": "2026-10-31",
+      "kind": "run",
+      "minutes": 31.0,
+      "rpe": 9,
+      "benchmark": true,
+      "run": {
+        "km": 5.0,
+        "seconds": 1860
+      },
+      "log_ms": 15000
+    },
+    {
+      "id": "s-sample-007",
+      "date": "2026-10-31",
+      "kind": "strength",
+      "minutes": 15,
+      "rpe": 8,
+      "benchmark": true,
+      "sets": [
+        {
+          "exercise": "pompes",
+          "reps": 18,
+          "load": 0,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    },
+    {
+      "id": "s-sample-008",
+      "date": "2026-11-01",
+      "kind": "mobility",
+      "minutes": 20,
+      "rpe": 2,
+      "log_ms": 6000
+    },
+    {
+      "id": "s-sample-009",
+      "date": "2026-11-02",
+      "kind": "run",
+      "minutes": 45.5,
+      "rpe": 3,
+      "run": {
+        "km": 6.58,
+        "seconds": 2730
+      },
+      "log_ms": 19019
+    },
+    {
+      "id": "s-sample-010",
+      "date": "2026-11-03",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 72.5,
+          "log_ms": 4252
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 72.5,
+          "log_ms": 8140
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 72.5,
+          "log_ms": 4310
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 56.25,
+          "log_ms": 8574
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 56.25,
+          "log_ms": 6458
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 56.25,
+          "log_ms": 7885
+        },
+        {
+          "exercise": "pompes",
+          "reps": 16,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 8520
+    },
+    {
+      "id": "s-sample-011",
+      "date": "2026-11-04",
+      "kind": "strength",
+      "minutes": 35,
+      "rpe": 6,
+      "sets": [
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    },
+    {
+      "id": "s-sample-012",
+      "date": "2026-11-05",
+      "kind": "run",
+      "minutes": 42.0,
+      "rpe": 3,
+      "run": {
+        "km": 6.1,
+        "seconds": 2518
+      },
+      "log_ms": 21977
+    },
+    {
+      "id": "s-sample-013",
+      "date": "2026-11-06",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 72.5,
+          "log_ms": 5519
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 72.5,
+          "log_ms": 4961
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 72.5,
+          "log_ms": 3474
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 56.25,
+          "log_ms": 4973
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 56.25,
+          "log_ms": 7647
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 56.25,
+          "log_ms": 3645
+        },
+        {
+          "exercise": "pompes",
+          "reps": 16,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 8701
+    },
+    {
+      "id": "s-sample-014",
+      "date": "2026-11-07",
+      "kind": "run",
+      "minutes": 35,
+      "rpe": 6,
+      "run": {
+        "km": 5.6,
+        "seconds": 2100
+      },
+      "log_ms": 14000
+    },
+    {
+      "id": "s-sample-015",
+      "date": "2026-11-08",
+      "kind": "mobility",
+      "minutes": 20,
+      "rpe": 2,
+      "log_ms": 6000
+    },
+    {
+      "id": "s-sample-016",
+      "date": "2026-11-09",
+      "kind": "run",
+      "minutes": 40.2,
+      "rpe": 3,
+      "run": {
+        "km": 5.96,
+        "seconds": 2410
+      },
+      "log_ms": 13163
+    },
+    {
+      "id": "s-sample-017",
+      "date": "2026-11-10",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 75.0,
+          "log_ms": 7417
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 75.0,
+          "log_ms": 4083
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 75.0,
+          "log_ms": 8925
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 57.5,
+          "log_ms": 7677
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 57.5,
+          "log_ms": 7720
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 57.5,
+          "log_ms": 6872
+        },
+        {
+          "exercise": "pompes",
+          "reps": 17,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 9990
+    },
+    {
+      "id": "s-sample-018",
+      "date": "2026-11-11",
+      "kind": "strength",
+      "minutes": 35,
+      "rpe": 6,
+      "sets": [
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    },
+    {
+      "id": "s-sample-019",
+      "date": "2026-11-12",
+      "kind": "run",
+      "minutes": 40.0,
+      "rpe": 3,
+      "run": {
+        "km": 5.87,
+        "seconds": 2402
+      },
+      "log_ms": 13235
+    },
+    {
+      "id": "s-sample-020",
+      "date": "2026-11-13",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 75.0,
+          "log_ms": 6285
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 75.0,
+          "log_ms": 3480
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 75.0,
+          "log_ms": 4348
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 57.5,
+          "log_ms": 6104
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 57.5,
+          "log_ms": 3017
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 57.5,
+          "log_ms": 6198
+        },
+        {
+          "exercise": "pompes",
+          "reps": 17,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 10172
+    },
+    {
+      "id": "s-sample-021",
+      "date": "2026-11-14",
+      "kind": "run",
+      "minutes": 35,
+      "rpe": 6,
+      "run": {
+        "km": 5.6,
+        "seconds": 2100
+      },
+      "log_ms": 14000
+    },
+    {
+      "id": "s-sample-022",
+      "date": "2026-11-15",
+      "kind": "mobility",
+      "minutes": 20,
+      "rpe": 2,
+      "log_ms": 6000
+    },
+    {
+      "id": "s-sample-023",
+      "date": "2026-11-16",
+      "kind": "run",
+      "minutes": 50.2,
+      "rpe": 3,
+      "run": {
+        "km": 7.34,
+        "seconds": 3014
+      },
+      "log_ms": 12931
+    },
+    {
+      "id": "s-sample-024",
+      "date": "2026-11-17",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 77.5,
+          "log_ms": 3556
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 77.5,
+          "log_ms": 8531
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 77.5,
+          "log_ms": 4926
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 58.75,
+          "log_ms": 6307
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 58.75,
+          "log_ms": 3982
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 58.75,
+          "log_ms": 7666
+        },
+        {
+          "exercise": "pompes",
+          "reps": 18,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 10016
+    },
+    {
+      "id": "s-sample-025",
+      "date": "2026-11-18",
+      "kind": "strength",
+      "minutes": 35,
+      "rpe": 6,
+      "sets": [
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    },
+    {
+      "id": "s-sample-026",
+      "date": "2026-11-19",
+      "kind": "run",
+      "minutes": 39.1,
+      "rpe": 3,
+      "run": {
+        "km": 5.76,
+        "seconds": 2344
+      },
+      "log_ms": 13127
+    },
+    {
+      "id": "s-sample-027",
+      "date": "2026-11-20",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 77.5,
+          "log_ms": 8434
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 77.5,
+          "log_ms": 3848
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 77.5,
+          "log_ms": 4100
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 58.75,
+          "log_ms": 5166
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 58.75,
+          "log_ms": 3945
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 58.75,
+          "log_ms": 3876
+        },
+        {
+          "exercise": "pompes",
+          "reps": 18,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 14081
+    },
+    {
+      "id": "s-sample-028",
+      "date": "2026-11-21",
+      "kind": "run",
+      "minutes": 35,
+      "rpe": 6,
+      "run": {
+        "km": 5.6,
+        "seconds": 2100
+      },
+      "log_ms": 14000
+    },
+    {
+      "id": "s-sample-029",
+      "date": "2026-11-22",
+      "kind": "mobility",
+      "minutes": 20,
+      "rpe": 2,
+      "log_ms": 6000
+    },
+    {
+      "id": "s-sample-030",
+      "date": "2026-11-23",
+      "kind": "run",
+      "minutes": 42.5,
+      "rpe": 3,
+      "run": {
+        "km": 6.36,
+        "seconds": 2549
+      },
+      "log_ms": 17974
+    },
+    {
+      "id": "s-sample-031",
+      "date": "2026-11-24",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 80.0,
+          "log_ms": 4939
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 80.0,
+          "log_ms": 4331
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 80.0,
+          "log_ms": 4450
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 60.0,
+          "log_ms": 6377
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 60.0,
+          "log_ms": 3203
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 60.0,
+          "log_ms": 4469
+        },
+        {
+          "exercise": "pompes",
+          "reps": 19,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 14033
+    },
+    {
+      "id": "s-sample-032",
+      "date": "2026-11-25",
+      "kind": "strength",
+      "minutes": 35,
+      "rpe": 6,
+      "sets": [
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "squat-gobelet",
+          "reps": 12,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        },
+        {
+          "exercise": "rowing-haltere",
+          "reps": 10,
+          "load": 20,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    },
+    {
+      "id": "s-sample-033",
+      "date": "2026-11-26",
+      "kind": "run",
+      "minutes": 43.0,
+      "rpe": 3,
+      "run": {
+        "km": 6.2,
+        "seconds": 2582
+      },
+      "log_ms": 15728
+    },
+    {
+      "id": "s-sample-034",
+      "date": "2026-11-27",
+      "kind": "strength",
+      "minutes": 55,
+      "rpe": 7,
+      "sets": [
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 80.0,
+          "log_ms": 7392
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 80.0,
+          "log_ms": 5712
+        },
+        {
+          "exercise": "squat-barre",
+          "reps": 5,
+          "load": 80.0,
+          "log_ms": 3226
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 60.0,
+          "log_ms": 3944
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 60.0,
+          "log_ms": 5139
+        },
+        {
+          "exercise": "developpe-couche",
+          "reps": 6,
+          "load": 60.0,
+          "log_ms": 4462
+        },
+        {
+          "exercise": "pompes",
+          "reps": 19,
+          "load": 0,
+          "log_ms": 4000
+        }
+      ],
+      "log_ms": 12756
+    },
+    {
+      "id": "s-sample-035",
+      "date": "2026-11-28",
+      "kind": "run",
+      "minutes": 29.9,
+      "rpe": 9,
+      "benchmark": true,
+      "run": {
+        "km": 5.0,
+        "seconds": 1795
+      },
+      "log_ms": 15000
+    },
+    {
+      "id": "s-sample-036",
+      "date": "2026-11-28",
+      "kind": "strength",
+      "minutes": 15,
+      "rpe": 8,
+      "benchmark": true,
+      "sets": [
+        {
+          "exercise": "pompes",
+          "reps": 23,
+          "load": 0,
+          "log_ms": 5000
+        }
+      ],
+      "log_ms": 9000
+    }
+  ],
+  "body": [
+    {
+      "id": "b-sample-001",
+      "date": "2026-10-26",
+      "weight_kg": 88.1,
+      "log_ms": 8253
+    },
+    {
+      "id": "b-sample-002",
+      "date": "2026-10-27",
+      "weight_kg": 87.7,
+      "log_ms": 6217
+    },
+    {
+      "id": "b-sample-003",
+      "date": "2026-10-29",
+      "weight_kg": 88.1,
+      "log_ms": 13971
+    },
+    {
+      "id": "b-sample-004",
+      "date": "2026-10-31",
+      "weight_kg": 88.0,
+      "log_ms": 9108,
+      "waist_cm": 98.0,
+      "benchmark": true
+    },
+    {
+      "id": "b-sample-005",
+      "date": "2026-11-01",
+      "weight_kg": 88.0,
+      "log_ms": 6542
+    },
+    {
+      "id": "b-sample-006",
+      "date": "2026-11-02",
+      "weight_kg": 87.5,
+      "log_ms": 10598
+    },
+    {
+      "id": "b-sample-007",
+      "date": "2026-11-04",
+      "weight_kg": 87.8,
+      "log_ms": 8786
+    },
+    {
+      "id": "b-sample-008",
+      "date": "2026-11-05",
+      "weight_kg": 87.6,
+      "log_ms": 11122
+    },
+    {
+      "id": "b-sample-009",
+      "date": "2026-11-07",
+      "weight_kg": 87.8,
+      "log_ms": 7735
+    },
+    {
+      "id": "b-sample-010",
+      "date": "2026-11-08",
+      "weight_kg": 87.7,
+      "log_ms": 11840
+    },
+    {
+      "id": "b-sample-011",
+      "date": "2026-11-09",
+      "weight_kg": 87.1,
+      "log_ms": 10537
+    },
+    {
+      "id": "b-sample-012",
+      "date": "2026-11-10",
+      "weight_kg": 87.2,
+      "log_ms": 7755
+    },
+    {
+      "id": "b-sample-013",
+      "date": "2026-11-12",
+      "weight_kg": 87.1,
+      "log_ms": 9456
+    },
+    {
+      "id": "b-sample-014",
+      "date": "2026-11-13",
+      "weight_kg": 87.0,
+      "log_ms": 7751
+    },
+    {
+      "id": "b-sample-015",
+      "date": "2026-11-14",
+      "weight_kg": 87.5,
+      "log_ms": 11706
+    },
+    {
+      "id": "b-sample-016",
+      "date": "2026-11-15",
+      "weight_kg": 87.6,
+      "log_ms": 11885
+    },
+    {
+      "id": "b-sample-017",
+      "date": "2026-11-16",
+      "weight_kg": 86.8,
+      "log_ms": 10119
+    },
+    {
+      "id": "b-sample-018",
+      "date": "2026-11-17",
+      "weight_kg": 86.8,
+      "log_ms": 10874
+    },
+    {
+      "id": "b-sample-019",
+      "date": "2026-11-18",
+      "weight_kg": 87.2,
+      "log_ms": 8175
+    },
+    {
+      "id": "b-sample-020",
+      "date": "2026-11-19",
+      "weight_kg": 86.7,
+      "log_ms": 8172
+    },
+    {
+      "id": "b-sample-021",
+      "date": "2026-11-20",
+      "weight_kg": 86.6,
+      "log_ms": 8452
+    },
+    {
+      "id": "b-sample-022",
+      "date": "2026-11-21",
+      "weight_kg": 87.0,
+      "log_ms": 13439
+    },
+    {
+      "id": "b-sample-023",
+      "date": "2026-11-22",
+      "weight_kg": 87.0,
+      "log_ms": 12072
+    },
+    {
+      "id": "b-sample-024",
+      "date": "2026-11-23",
+      "weight_kg": 87.1,
+      "log_ms": 7213
+    },
+    {
+      "id": "b-sample-025",
+      "date": "2026-11-24",
+      "weight_kg": 87.2,
+      "log_ms": 13583
+    },
+    {
+      "id": "b-sample-026",
+      "date": "2026-11-25",
+      "weight_kg": 87.0,
+      "log_ms": 11487
+    },
+    {
+      "id": "b-sample-027",
+      "date": "2026-11-26",
+      "weight_kg": 86.5,
+      "log_ms": 9770
+    },
+    {
+      "id": "b-sample-028",
+      "date": "2026-11-27",
+      "weight_kg": 86.8,
+      "log_ms": 12911
+    },
+    {
+      "id": "b-sample-029",
+      "date": "2026-11-28",
+      "weight_kg": 86.5,
+      "log_ms": 9559,
+      "waist_cm": 96.5,
+      "benchmark": true
+    }
+  ],
+  "meals": [
+    {
+      "id": "m-sample-001",
+      "date": "2026-10-26",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4956
+    },
+    {
+      "id": "m-sample-002",
+      "date": "2026-10-26",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 1760
+    },
+    {
+      "id": "m-sample-003",
+      "date": "2026-10-26",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 1744
+    },
+    {
+      "id": "m-sample-004",
+      "date": "2026-10-26",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2267
+    },
+    {
+      "id": "m-sample-005",
+      "date": "2026-10-27",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 2807
+    },
+    {
+      "id": "m-sample-006",
+      "date": "2026-10-27",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4962
+    },
+    {
+      "id": "m-sample-007",
+      "date": "2026-10-27",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 4287
+    },
+    {
+      "id": "m-sample-008",
+      "date": "2026-10-27",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3776
+    },
+    {
+      "id": "m-sample-009",
+      "date": "2026-10-28",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 4440
+    },
+    {
+      "id": "m-sample-010",
+      "date": "2026-10-28",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 4317
+    },
+    {
+      "id": "m-sample-011",
+      "date": "2026-10-28",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 3666
+    },
+    {
+      "id": "m-sample-012",
+      "date": "2026-10-28",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 1855
+    },
+    {
+      "id": "m-sample-013",
+      "date": "2026-10-29",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 3075
+    },
+    {
+      "id": "m-sample-014",
+      "date": "2026-10-29",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2069
+    },
+    {
+      "id": "m-sample-015",
+      "date": "2026-10-29",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 1875
+    },
+    {
+      "id": "m-sample-016",
+      "date": "2026-10-29",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3366
+    },
+    {
+      "id": "m-sample-017",
+      "date": "2026-10-30",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3687
+    },
+    {
+      "id": "m-sample-018",
+      "date": "2026-10-30",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 2084
+    },
+    {
+      "id": "m-sample-019",
+      "date": "2026-10-30",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 2901
+    },
+    {
+      "id": "m-sample-020",
+      "date": "2026-10-30",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5875
+    },
+    {
+      "id": "m-sample-021",
+      "date": "2026-10-31",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4156
+    },
+    {
+      "id": "m-sample-022",
+      "date": "2026-10-31",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 1958
+    },
+    {
+      "id": "m-sample-023",
+      "date": "2026-10-31",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3376
+    },
+    {
+      "id": "m-sample-024",
+      "date": "2026-10-31",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 1762
+    },
+    {
+      "id": "m-sample-025",
+      "date": "2026-11-01",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 5589
+    },
+    {
+      "id": "m-sample-026",
+      "date": "2026-11-01",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4741
+    },
+    {
+      "id": "m-sample-027",
+      "date": "2026-11-01",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 5258
+    },
+    {
+      "id": "m-sample-028",
+      "date": "2026-11-01",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2670
+    },
+    {
+      "id": "m-sample-029",
+      "date": "2026-11-02",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2633
+    },
+    {
+      "id": "m-sample-030",
+      "date": "2026-11-02",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5674
+    },
+    {
+      "id": "m-sample-031",
+      "date": "2026-11-02",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 5542
+    },
+    {
+      "id": "m-sample-032",
+      "date": "2026-11-02",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2244
+    },
+    {
+      "id": "m-sample-033",
+      "date": "2026-11-03",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 3559
+    },
+    {
+      "id": "m-sample-034",
+      "date": "2026-11-03",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 1594
+    },
+    {
+      "id": "m-sample-035",
+      "date": "2026-11-03",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2438
+    },
+    {
+      "id": "m-sample-036",
+      "date": "2026-11-03",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5898
+    },
+    {
+      "id": "m-sample-037",
+      "date": "2026-11-04",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 1526
+    },
+    {
+      "id": "m-sample-038",
+      "date": "2026-11-04",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 3657
+    },
+    {
+      "id": "m-sample-039",
+      "date": "2026-11-04",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 5600
+    },
+    {
+      "id": "m-sample-040",
+      "date": "2026-11-04",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2963
+    },
+    {
+      "id": "m-sample-041",
+      "date": "2026-11-05",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5844
+    },
+    {
+      "id": "m-sample-042",
+      "date": "2026-11-05",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 1504
+    },
+    {
+      "id": "m-sample-043",
+      "date": "2026-11-05",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4155
+    },
+    {
+      "id": "m-sample-044",
+      "date": "2026-11-05",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5502
+    },
+    {
+      "id": "m-sample-045",
+      "date": "2026-11-06",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 5393
+    },
+    {
+      "id": "m-sample-046",
+      "date": "2026-11-06",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 2852
+    },
+    {
+      "id": "m-sample-047",
+      "date": "2026-11-06",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 3671
+    },
+    {
+      "id": "m-sample-048",
+      "date": "2026-11-06",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5822
+    },
+    {
+      "id": "m-sample-049",
+      "date": "2026-11-08",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5198
+    },
+    {
+      "id": "m-sample-050",
+      "date": "2026-11-08",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2491
+    },
+    {
+      "id": "m-sample-051",
+      "date": "2026-11-08",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 3530
+    },
+    {
+      "id": "m-sample-052",
+      "date": "2026-11-08",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3340
+    },
+    {
+      "id": "m-sample-053",
+      "date": "2026-11-09",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 1757
+    },
+    {
+      "id": "m-sample-054",
+      "date": "2026-11-09",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 4206
+    },
+    {
+      "id": "m-sample-055",
+      "date": "2026-11-09",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 2080
+    },
+    {
+      "id": "m-sample-056",
+      "date": "2026-11-09",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5711
+    },
+    {
+      "id": "m-sample-057",
+      "date": "2026-11-10",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2294
+    },
+    {
+      "id": "m-sample-058",
+      "date": "2026-11-10",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 5031
+    },
+    {
+      "id": "m-sample-059",
+      "date": "2026-11-10",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 4402
+    },
+    {
+      "id": "m-sample-060",
+      "date": "2026-11-10",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4969
+    },
+    {
+      "id": "m-sample-061",
+      "date": "2026-11-11",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 4279
+    },
+    {
+      "id": "m-sample-062",
+      "date": "2026-11-11",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 2395
+    },
+    {
+      "id": "m-sample-063",
+      "date": "2026-11-11",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 3536
+    },
+    {
+      "id": "m-sample-064",
+      "date": "2026-11-11",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3069
+    },
+    {
+      "id": "m-sample-065",
+      "date": "2026-11-12",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 5928
+    },
+    {
+      "id": "m-sample-066",
+      "date": "2026-11-12",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 1620
+    },
+    {
+      "id": "m-sample-067",
+      "date": "2026-11-12",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2264
+    },
+    {
+      "id": "m-sample-068",
+      "date": "2026-11-12",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3436
+    },
+    {
+      "id": "m-sample-069",
+      "date": "2026-11-15",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 1979
+    },
+    {
+      "id": "m-sample-070",
+      "date": "2026-11-15",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5941
+    },
+    {
+      "id": "m-sample-071",
+      "date": "2026-11-15",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 1999
+    },
+    {
+      "id": "m-sample-072",
+      "date": "2026-11-15",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4069
+    },
+    {
+      "id": "m-sample-073",
+      "date": "2026-11-17",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 5782
+    },
+    {
+      "id": "m-sample-074",
+      "date": "2026-11-17",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4091
+    },
+    {
+      "id": "m-sample-075",
+      "date": "2026-11-17",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 3636
+    },
+    {
+      "id": "m-sample-076",
+      "date": "2026-11-17",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3173
+    },
+    {
+      "id": "m-sample-077",
+      "date": "2026-11-18",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2094
+    },
+    {
+      "id": "m-sample-078",
+      "date": "2026-11-18",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 1576
+    },
+    {
+      "id": "m-sample-079",
+      "date": "2026-11-18",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 5254
+    },
+    {
+      "id": "m-sample-080",
+      "date": "2026-11-18",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2319
+    },
+    {
+      "id": "m-sample-081",
+      "date": "2026-11-19",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5089
+    },
+    {
+      "id": "m-sample-082",
+      "date": "2026-11-19",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 5950
+    },
+    {
+      "id": "m-sample-083",
+      "date": "2026-11-19",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 3978
+    },
+    {
+      "id": "m-sample-084",
+      "date": "2026-11-19",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5833
+    },
+    {
+      "id": "m-sample-085",
+      "date": "2026-11-20",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3225
+    },
+    {
+      "id": "m-sample-086",
+      "date": "2026-11-20",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4308
+    },
+    {
+      "id": "m-sample-087",
+      "date": "2026-11-20",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 3167
+    },
+    {
+      "id": "m-sample-088",
+      "date": "2026-11-20",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3662
+    },
+    {
+      "id": "m-sample-089",
+      "date": "2026-11-21",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 1861
+    },
+    {
+      "id": "m-sample-090",
+      "date": "2026-11-21",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 1529
+    },
+    {
+      "id": "m-sample-091",
+      "date": "2026-11-21",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 4232
+    },
+    {
+      "id": "m-sample-092",
+      "date": "2026-11-21",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2571
+    },
+    {
+      "id": "m-sample-093",
+      "date": "2026-11-22",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2116
+    },
+    {
+      "id": "m-sample-094",
+      "date": "2026-11-22",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 2721
+    },
+    {
+      "id": "m-sample-095",
+      "date": "2026-11-22",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 5969
+    },
+    {
+      "id": "m-sample-096",
+      "date": "2026-11-22",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 1795
+    },
+    {
+      "id": "m-sample-097",
+      "date": "2026-11-23",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 3544
+    },
+    {
+      "id": "m-sample-098",
+      "date": "2026-11-23",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 2342
+    },
+    {
+      "id": "m-sample-099",
+      "date": "2026-11-23",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4397
+    },
+    {
+      "id": "m-sample-100",
+      "date": "2026-11-23",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4829
+    },
+    {
+      "id": "m-sample-101",
+      "date": "2026-11-25",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 2385
+    },
+    {
+      "id": "m-sample-102",
+      "date": "2026-11-25",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4633
+    },
+    {
+      "id": "m-sample-103",
+      "date": "2026-11-25",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38,
+      "template": "t-porridge",
+      "log_ms": 1817
+    },
+    {
+      "id": "m-sample-104",
+      "date": "2026-11-25",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5355
+    },
+    {
+      "id": "m-sample-105",
+      "date": "2026-11-26",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48,
+      "template": "t-poulet-riz",
+      "log_ms": 3782
+    },
+    {
+      "id": "m-sample-106",
+      "date": "2026-11-26",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2068
+    },
+    {
+      "id": "m-sample-107",
+      "date": "2026-11-26",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 3786
+    },
+    {
+      "id": "m-sample-108",
+      "date": "2026-11-26",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 4376
+    },
+    {
+      "id": "m-sample-109",
+      "date": "2026-11-28",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 5689
+    },
+    {
+      "id": "m-sample-110",
+      "date": "2026-11-28",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30,
+      "template": "t-omelette",
+      "log_ms": 2447
+    },
+    {
+      "id": "m-sample-111",
+      "date": "2026-11-28",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42,
+      "template": "t-pates-thon",
+      "log_ms": 4655
+    },
+    {
+      "id": "m-sample-112",
+      "date": "2026-11-28",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22,
+      "template": "t-skyr",
+      "log_ms": 3057
+    }
+  ],
+  "meal_templates": [
+    {
+      "id": "t-porridge",
+      "label": "Porridge whey banane",
+      "kcal": 520,
+      "protein_g": 38
+    },
+    {
+      "id": "t-poulet-riz",
+      "label": "Poulet riz légumes",
+      "kcal": 650,
+      "protein_g": 48
+    },
+    {
+      "id": "t-skyr",
+      "label": "Skyr + fruits rouges",
+      "kcal": 210,
+      "protein_g": 22
+    },
+    {
+      "id": "t-omelette",
+      "label": "Omelette 3 œufs + pain",
+      "kcal": 480,
+      "protein_g": 30
+    },
+    {
+      "id": "t-pates-thon",
+      "label": "Pâtes thon tomate",
+      "kcal": 700,
+      "protein_g": 42
+    }
+  ],
+  "changelog": []
+}
