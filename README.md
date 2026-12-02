@@ -43,8 +43,11 @@ corrigez. Le tableau « Jours de test » (Progrès) montre ✓ / ✗ par rapport
 - **Course** : distance et durée lues dans Strava (`10215` = 1:02:15, pas besoin des deux-points), effort 1-10.
 - **Muscu** : une séance = des séries. La charge et les reps reprennent la dernière série de l’exercice ;
   `+ Série` pour répéter, `−`/`+` pour ajuster. La séance en cours reste sur le téléphone jusqu’à « Terminer ».
-- **Repas** : favoris en un appui (écran d’accueil) ou nouveau repas (nom, kcal, protéines, photo).
-  Les photos restent sur l’appareil qui les a prises (navigateur), elles ne vont pas dans le fichier Drive.
+- **Repas** : favoris en un appui (écran d’accueil), nouveau repas (nom, kcal, protéines), ou **📷 Photo repas** :
+  photo → Enregistrer, c’est tout (un mot et la portion si vous voulez). Sans calories, le repas est « à estimer ».
+  Repas, collation, boisson : même chose.
+- **Repas pesé** : photo + calories calculées avec la balance + « Pesé ». Claude l’estime sans voir vos calories :
+  c’est ce qui mesure sa précision (Données → Repas en photo, objectif ≤ 20 % d’écart sur 5 repas).
 - **Pesée** : le matin, à jeun. Tour de taille au nombril.
 - **Jours de test** (toutes les 4 semaines, date de départ dans le fichier) : 5 km chrono, reps max, poids, tour de taille.
 
@@ -52,10 +55,21 @@ corrigez. Le tableau « Jours de test » (Progrès) montre ✓ / ✗ par rapport
 Départ : la valeur réglée dans le fichier (calories et protéines). Après 3 semaines de saisie et de pesées, la cible devient **adaptative** :
 votre maintenance réelle est mesurée à partir de ce que vous mangez et de l’évolution de votre poids.
 
+## Photos de repas → calories (sur le PC)
+1. Téléphone : Données → **Enregistrer sur Drive** envoie les photos dans `gym-tracker-photos/AAAA-MM/`, à côté de
+   `gym-tracker.json` sur Drive.
+2. PC (Google Drive pour ordinateur installé) : `/calorie` dans Claude Code, dans ce dossier. Claude regarde chaque
+   photo et écrit ses estimations (plat, kcal, fourchette, protéines) dans `gym-tracker-estimations.json`.
+3. Téléphone : **Enregistrer sur Drive** (ou Ouvrir depuis Drive) : les repas « à estimer » reçoivent leurs valeurs.
+
+Un jour qui a encore un repas à estimer n’entre pas dans les moyennes (maintenance, bilan). Les photos estimées
+partent à la corbeille de Drive après 31 jours (récupérables 30 jours) ; une photo pas encore estimée n’est jamais
+supprimée.
+
 ## Vérifier les calculs
 `python tests/compute_expected.py` (implémentation indépendante en Python) puis `/tests/` dans le navigateur.
 Exemples publiés reproduits : Epley 100 kg × 5 = 116,7 kg ; Riegel 5 km en 25:00 → 10 km en 52:07.
 
 ## Protection des données
-`.gitignore` exclut `.claude/`, `private/`, les exports (Strava, Garmin, CSV) et les photos. Un hook refuse tout
+`.gitignore` exclut `.claude/` (sauf la méthode `/calorie`), `private/`, les exports (Strava, Garmin, CSV) et les photos. Un hook refuse tout
 commit de données réelles : `git config core.hooksPath .githooks` (une fois par clone).

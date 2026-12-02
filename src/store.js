@@ -66,7 +66,7 @@ export function remoteChanged(remote, w) {
   if (w.drive_md5 && remote.md5Checksum) return remote.md5Checksum !== w.drive_md5;
   return !!w.drive_modified && remote.modifiedTime !== w.drive_modified;
 }
-export const driveMeta = (m) => ({ drive_id: m.id, drive_md5: m.md5Checksum ?? null, drive_modified: m.modifiedTime ?? null });
+export const driveMeta = (m) => ({ drive_id: m.id, drive_md5: m.md5Checksum ?? null, drive_modified: m.modifiedTime ?? null, drive_parent: m.parents?.[0] ?? null });
 
 export const isPhone =() => matchMedia('(pointer: coarse)').matches && !!navigator.canShare;
 

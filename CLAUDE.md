@@ -14,7 +14,7 @@ user, working copy in the browser, pure-function modules with tests, schema vali
   pace lines + verdict, adaptive maintenance (TDEE from intake + weight slope). Outside judge: published examples,
   hand-checked 6-week ACWR fixture, independent Python (tests/compute_expected.py).
 - [x] (a) log: run (km, time, RPE), strength séance (sets x reps x load, draft kept on the phone), mobility,
-  weigh-in / waist, meals (favourites one-tap, photo kept on the device), every entry timed (`log_ms`).
+  weigh-in / waist, meals (favourites one-tap, or photo only = "à estimer"), every entry timed (`log_ms`).
 - [x] (b) Progrès tab: one card per target (actual / line today / pace to hold, chart: measured + plan line +
   dashed line from the latest measure to the target), e1RM tiles + sparklines, weekly running minutes stacked
   easy/intense, ACWR line with the 0.8-1.3 band and threshold, weekly load bars. Every chart: tap readout,
@@ -38,13 +38,19 @@ user, working copy in the browser, pure-function modules with tests, schema vali
   Shown at the top of Progrès and at the top of "Copier pour Claude".
 - [ ] later, if the user agrees: next-load suggestion (double progression), Strava bulk CSV import (Strava API
   needs OAuth: the user said no OAuth).
-- Meal photos, decided 2026-11-28: KEEP AS IS (favourites one-tap, photo kept on the device, kcal typed). Judge
-  after one real week with the logging-speed table. Rejected as too convoluted: a PC helper running `claude -p`
-  on the subscription (clip-farmer style) + Cloudflare tunnel. Not chosen yet: API key in a Cloudflare Worker.
-  Candidate for later ("wake the Claude app"): a "Analyser avec Claude" button that shares the photo + a fixed
-  prompt to the Claude app (navigator.share with the image file: Android share sheet -> Claude app; on desktop,
-  open claude.ai/new with the prompt and let the user drop the photo), Claude answers one line
-  `plat | kcal | protéines g`, and a "Coller la réponse" button parses it into the meal form. No key, no cost.
+- [x] (e) meal photos -> Claude estimates (agreed 2026-12-02, replaces "keep as is"). Phone: 📷 -> Enregistrer
+  (< 5 s, optional word + portion); no kcal = meal "à estimer" (kcal absent), counted apart, its DAY is left out
+  of maintenance / review averages (model.completeIntakes, review pendingDays). "Enregistrer sur Drive" uploads
+  photos to <folder of gym-tracker.json>/gym-tracker-photos/AAAA-MM/<date>_<HHhMM>_<id>.jpg (photo_drive = id),
+  merges gym-tracker-estimations.json (src/meal-photos.js applyEstimates: pending meals only, changelog claude),
+  then trashes past-month photos no longer needed (estimated and > 31 days, orphans > 7 days; never a pending
+  one). PC: `/calorie` (.claude/skills/calorie, tracked) + tools/calorie.py (pending / add / report / selftest)
+  through Google Drive for desktop (G:\Mon Drive\...): Claude never edits gym-tracker.json, only writes the
+  estimates file. Method calorie/1 (VERSION in the tool): same steps every time, a constant bias is absorbed by
+  the adaptive target. Judges: "Repas en photo" median log < 5 s; 5 weighed meals (photo + scale kcal +
+  "Pesé": estimated blind, kcal hidden by the tool) median error <= 20 % (Données card); after 4 weeks logged
+  vs scale-implied intake within ±10 %.
+  Still a candidate ("wake the Claude app" from the phone): share the photo to the Claude app, paste the answer.
 
 ## The user's profile and targets (PRIVATE)
 Read `private/profile.md` first if it exists (git-ignored): agreed targets, equipment, schedule, body data.
@@ -69,7 +75,9 @@ src/store.js          working copy (localStorage gt.working {data, dirty, drive_
 src/gdrive.js         Google Identity token (memory only) + Drive v3 calls for files named gym-tracker.json
 src/config.js         DRIVE_CLIENT_ID: the wealth-board OAuth client (same origin heavyshield.github.io, so it
                       works here; localhost is NOT an authorised origin: Drive login only works on GitHub Pages)
-src/photos.js         meal photos in IndexedDB (480 px JPEG), never in the JSON
+src/photos.js         meal photos in IndexedDB (1024 px JPEG), never in the JSON; uploaded to Drive on save
+src/meal-photos.js    PURE: photo names, uploads to do, applyEstimates, photosToTrash, estimateAccuracy
+tools/calorie.py      PC side of /calorie: photos to estimate (weighed kcal hidden), writes the estimates file
 src/schema.js         minimal JSON Schema validator (copied from wealth-board), French messages
 src/format.js         fr-FR formatting; tolerant parsing ("10,5", "10215" = 1:02:15, "1h14")
 schema/gym-tracker.schema.json   the contract
@@ -85,7 +93,11 @@ exercises[], sessions[], body[], meals[], meal_templates[], changelog[] }`
   revision or over unsaved changes asks first.
 - sessions: `{id, date, kind: run|strength|mobility, minutes, rpe (CR-10), benchmark?, run? {km, seconds},
   sets? [{exercise, reps, load, log_ms?}], notes?, log_ms?}`. Load = minutes x RPE.
-- body: `{id, date, weight_kg?, waist_cm?, benchmark?}`; meals: `{id, date, label, kcal, protein_g?, template?, photo?}`.
+- body: `{id, date, weight_kg?, waist_cm?, benchmark?}`; meals: `{id, date, time?, label, kcal? (absent = à estimer),
+  protein_g?, portion?, weighed?, template?, photo?, photo_drive?, estimate? {kcal, kcal_low?, kcal_high?, protein_g?,
+  dish?, by: claude, version}}`. gym-tracker-estimations.json (Drive, next to the file, written by tools/calorie.py):
+  `{format: "gym-tracker-estimations/1", version, updated_at, estimates: [{meal_id, dish, kcal, kcal_low, kcal_high,
+  protein_g, items, confidence, note, version, estimated_at}]}`.
 - targets: `{id, label, metric: weight_kg|waist_cm|run_5k_s|e1rm:<exercise>|reps:<exercise>, unit, direction,
   start {date, value|null}, target {date, value|null}, tolerance?, note?}`.
   Metric sources: weight = 7-day average; waist = last measure; run_5k_s = last BENCHMARK run of 4.5-6 km scaled to

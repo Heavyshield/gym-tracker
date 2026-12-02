@@ -1,7 +1,7 @@
-// OPTIONAL Google Drive login (computer). The phone flow (open / share the file) never needs it.
+// OPTIONAL Google Drive login. The file-picker flow (open / share the file) never needs it.
 // Why the full "drive" scope: files saved from a phone's share sheet are created by the Drive app,
 // so the minimal drive.file scope would not see them. This code only ever touches files named
-// gym-tracker.json. Token in memory only (~1 h), never stored.
+// gym-tracker.json, gym-tracker-estimations.json and the gym-tracker-photos folder. Token in memory only (~1 h).
 
 export const SCOPE = 'https://www.googleapis.com/auth/drive';
 const API = 'https://www.googleapis.com/drive/v3';
@@ -97,5 +97,41 @@ export function driveFolders(token, f = (...a) => fetch(...a)) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, mimeType: FOLDER, parents: [parentId] }),
     }),
+  };
+}
+
+/** Meal photos: one folder per month under PHOTO_FOLDER (next to gym-tracker.json). Binary upload, list, trash. */
+export function drivePhotos(token, f = (...a) => fetch(...a)) {
+  const { json } = caller(token, f);
+  const folders = driveFolders(token, f);
+  return {
+    /** Sub-folder `name` of `parentId`, created when missing. Returns its id. */
+    async ensureFolder(name, parentId) {
+      return ((await folders.children(parentId)).find((x) => x.name === name) ?? await folders.create(name, parentId)).id;
+    },
+    /** Folder id or null (no creation). */
+    async findFolder(name, parentId) { return (await folders.children(parentId)).find((x) => x.name === name)?.id ?? null; },
+    children: (parentId) => folders.children(parentId),
+    /** Files (not folders) in a folder: [{ id, name }]. */
+    async list(folderId) {
+      const out = [];
+      let page = '';
+      do {
+        const q = encodeURIComponent(`'${lit(folderId)}' in parents and trashed=false and mimeType!='${FOLDER}'`);
+        const r = await json(`${API}/files?q=${q}&fields=nextPageToken,files(id,name)&pageSize=1000&spaces=drive${page ? `&pageToken=${encodeURIComponent(page)}` : ''}`);
+        out.push(...(r.files ?? [])); page = r.nextPageToken;
+      } while (page);
+      return out;
+    },
+    /** Upload a JPEG blob as `name` in `folderId`. Returns { id, name }. */
+    upload(folderId, name, blob) {
+      const b = `gt${Math.random().toString(36).slice(2)}`;
+      const body = new Blob([
+        `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, parents: [folderId] })}\r\n--${b}\r\nContent-Type: image/jpeg\r\n\r\n`,
+        blob, `\r\n--${b}--`,
+      ]);
+      return json(`${UPLOAD}/files?uploadType=multipart&fields=id,name`, { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${b}` }, body });
+    },
+    trash: (id) => json(`${API}/files/${id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }),
   };
 }

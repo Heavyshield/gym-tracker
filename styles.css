@@ -156,3 +156,6 @@ figure.chart { margin: .6rem 0 0; }
 .scrollx th.n { text-align: right; font-weight: 600; font-size: .8rem; }
 details summary { cursor: pointer; color: var(--muted); font-size: .85rem; min-height: 32px; display: flex; align-items: center; }
 textarea.export { width: 100%; min-height: 40vh; font: .8rem ui-monospace, monospace; }
+/* meal photo sheet */
+.photo-pick { display: flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; }
+.photo-prev { display: block; width: 100%; max-height: 22vh; object-fit: cover; border-radius: 12px; margin: .5rem 0; }

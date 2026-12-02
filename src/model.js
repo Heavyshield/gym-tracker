@@ -86,15 +86,26 @@ export function weightAvg7(file, day) {
   return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
 }
 
-/** Everything logged on one day + totals. */
+/** Meal "à estimer": photo taken, calories not known yet (Claude estimates it on the PC, see meal-photos.js). */
+export const isPending = (m) => m.kcal == null;
+/** Days with at least one meal "à estimer": their total is incomplete. */
+export const pendingDays = (file) => new Set(file.meals.filter(isPending).map((m) => m.date));
+/** One intake per meal, days with a meal "à estimer" left out (a partial day would bias the maintenance). */
+export function completeIntakes(file) {
+  const skip = pendingDays(file);
+  return file.meals.filter((m) => !skip.has(m.date)).map((m) => ({ date: m.date, kcal: m.kcal }));
+}
+
+/** Everything logged on one day + totals (pending = meals "à estimer", not in kcal / protein). */
 export function daySummary(file, day) {
   const meals = file.meals.filter((m) => m.date === day);
   const sessions = file.sessions.filter((s) => s.date === day);
   const body = file.body.filter((b) => b.date === day);
   return {
     day, meals, sessions, body,
-    kcal: meals.reduce((s, m) => s + m.kcal, 0),
+    kcal: meals.reduce((s, m) => s + (m.kcal || 0), 0),
     protein: meals.reduce((s, m) => s + (m.protein_g || 0), 0),
+    pending: meals.filter(isPending).length,
     load: sessions.reduce((s, x) => s + sessionLoad(x.minutes, x.rpe), 0),
   };
 }
@@ -117,7 +128,7 @@ export const mifflin = (sex, kg, cm, age) => 10 * kg + 6.25 * cm - 5 * age + (se
 export function calorieTarget(file, today) {
   const n = file.settings.nutrition, protein_g = n.protein_g;
   const from = addDays(today, -28), to = addDays(today, -1);
-  const intakes = file.meals.map((m) => ({ date: m.date, kcal: m.kcal }));
+  const intakes = completeIntakes(file);
   const weights = file.body.filter((b) => b.weight_kg != null).map((b) => ({ date: b.date, kg: b.weight_kg }));
   const weighIns = weights.filter((w) => w.date >= from && w.date <= to).length;
   const est = estimateTdee(intakes, weights, from, to);
@@ -218,6 +229,7 @@ export function crossCheck(file) {
   dup(file.targets, 'objectifs'); dup(file.exercises, 'exercices'); dup(file.sessions, 'séances'); dup(file.body, 'mesures'); dup(file.meals, 'repas'); dup(file.meal_templates, 'favoris');
   file.sessions.forEach((s) => (s.sets || []).forEach((x, i) => { if (!ex.has(x.exercise)) errs.push(`séance ${s.id} série ${i + 1} : exercice inconnu « ${x.exercise} »`); }));
   file.sessions.forEach((s) => { if (s.kind === 'run' && !s.run) errs.push(`séance ${s.id} : course sans distance/temps`); });
+  file.meals.forEach((m) => { if (m.kcal == null && !m.photo) errs.push(`repas ${m.id} : ni calories ni photo`); });
   file.meals.forEach((m) => { if (m.template && !tpl.has(m.template)) errs.push(`repas ${m.id} : favori inconnu « ${m.template} » (gardé, sans lien)`); });
   file.targets.forEach((t) => { const [k, id] = t.metric.split(':'); if (id && !ex.has(id)) errs.push(`objectif ${t.id} : exercice inconnu « ${id} »`); });
   return errs;
@@ -225,13 +237,14 @@ export function crossCheck(file) {
 
 /** Median of log_ms per kind of entry, for the "< 30 s" check: { run, strength_set, strength_end, mobility, meal, body }. */
 export function loggingSpeed(file, fromDay = '0000-01-01') {
-  const buckets = { run: [], strength_set: [], strength_end: [], mobility: [], meal: [], body: [] };
+  const buckets = { run: [], strength_set: [], strength_end: [], mobility: [], meal: [], meal_photo: [], body: [] };
   for (const s of file.sessions) {
     if (s.date < fromDay) continue;
     if (s.kind === 'strength') { (s.sets || []).forEach((x) => x.log_ms != null && buckets.strength_set.push(x.log_ms)); if (s.log_ms != null) buckets.strength_end.push(s.log_ms); }
     else if (s.log_ms != null) buckets[s.kind].push(s.log_ms);
   }
-  for (const m of file.meals) if (m.date >= fromDay && m.log_ms != null) buckets.meal.push(m.log_ms);
+  // meal_photo = photo without typed calories (estimated later by Claude): the < 5 s path.
+  for (const m of file.meals) if (m.date >= fromDay && m.log_ms != null) buckets[m.photo && (m.kcal == null || (m.estimate && !m.weighed)) ? 'meal_photo' : 'meal'].push(m.log_ms);
   for (const b of file.body) if (b.date >= fromDay && b.log_ms != null) buckets.body.push(b.log_ms);
   const med = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
   return Object.fromEntries(Object.entries(buckets).map(([k, v]) => [k, { n: v.length, median_ms: med(v), max_ms: v.length ? Math.max(...v) : null, over_30s: v.filter((x) => x > 30000).length }]));

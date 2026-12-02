@@ -131,15 +131,31 @@
       }
     },
     "meal": {
-      "type": "object", "required": ["id", "date", "label", "kcal"], "additionalProperties": false,
+      "type": "object", "required": ["id", "date", "label"], "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "date": { "type": "string", "format": "date" },
+        "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
         "label": { "type": "string", "minLength": 1 },
         "kcal": { "type": "number", "minimum": 0 },
         "protein_g": { "type": "number", "minimum": 0 },
+        "portion": { "enum": ["petite", "normale", "grande"] },
+        "weighed": { "type": "boolean" },
         "template": { "$ref": "#/$defs/id" },
         "photo": { "type": "boolean" },
+        "photo_drive": { "type": "string", "minLength": 1 },
+        "estimate": {
+          "type": "object", "required": ["kcal", "by", "version"], "additionalProperties": false,
+          "properties": {
+            "kcal": { "type": "number", "minimum": 0 },
+            "kcal_low": { "type": "number", "minimum": 0 },
+            "kcal_high": { "type": "number", "minimum": 0 },
+            "protein_g": { "type": "number", "minimum": 0 },
+            "dish": { "type": "string" },
+            "by": { "enum": ["claude"] },
+            "version": { "type": "string" }
+          }
+        },
         "log_ms": { "type": "integer", "minimum": 0 }
       }
     },

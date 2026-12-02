@@ -7,6 +7,7 @@ import { modelTests } from './model.test.js';
 import { progressTests } from './progress.test.js';
 import { benchTests } from './bench.test.js';
 import { reviewTests } from './review.test.js';
+import { photosTests } from './photos.test.js';
 
 const results = [];
 const test = async (name, fn) => {
@@ -21,6 +22,7 @@ await modelTests({ test, assert, eq });
 await progressTests({ test, assert, eq });
 await benchTests({ test, assert, eq });
 await reviewTests({ test, assert, eq });
+await photosTests({ test, assert, eq });
 
 const failed = results.filter((r) => !r.ok);
 window.testResults = { total: results.length, failed: failed.length, results };

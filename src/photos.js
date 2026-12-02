@@ -1,5 +1,6 @@
-// Meal photos stay on THIS device (IndexedDB "gt-photos"), shrunk to 480 px JPEG (~30-50 KB).
-// They never go into gym-tracker.json (the Drive file stays small); the meal only says photo: true.
+// Meal photos on THIS device (IndexedDB "gt-photos"), shrunk to 1024 px JPEG (~100-200 KB: enough detail for
+// Claude to estimate the plate). They never go into gym-tracker.json; the meal says photo: true, and
+// photo_drive: <id> once "Enregistrer sur Drive" uploaded it to gym-tracker-photos/AAAA-MM/.
 
 const DB = 'gt-photos', STORE = 'photos';
 const open = () => new Promise((res, rej) => {
@@ -16,7 +17,7 @@ const tx = async (mode, fn) => {
 };
 
 /** Shrink an image File to a JPEG Blob, longest side <= max px. */
-export async function shrink(file, max = 480, quality = 0.7) {
+export async function shrink(file, max = 1024, quality = 0.8) {
   const bmp = await createImageBitmap(file);
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
@@ -28,3 +29,4 @@ export async function shrink(file, max = 480, quality = 0.7) {
 export const putPhoto = (id, blob) => tx('readwrite', (s) => s.put(blob, id));
 export const getPhoto = (id) => tx('readonly', (s) => s.get(id));
 export const deletePhoto = (id) => tx('readwrite', (s) => s.delete(id));
+export const photoIds = () => tx('readonly', (s) => s.getAllKeys());

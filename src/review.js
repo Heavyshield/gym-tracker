@@ -5,7 +5,7 @@
 
 import { dayNumber, addDays, weekStart, acwr, sessionLoad, weeklyRunSplit, bestE1RM } from './metrics.js';
 import { allTargets } from './progress.js';
-import { calorieTarget, weightAvg7, nextBenchmark, loggingSpeed } from './model.js';
+import { calorieTarget, weightAvg7, nextBenchmark, loggingSpeed, pendingDays } from './model.js';
 
 /** Week to review: the current one on Sunday, else the last complete week. */
 export function reviewWeek(today) {
@@ -26,7 +26,8 @@ export function weekFacts(file, w) {
   const runs = file.sessions.filter((s) => s.kind === 'run').map((s) => ({ date: s.date, km: s.run.km, minutes: s.minutes, rpe: s.rpe }));
   const run = weeklyRunSplit(runs, w.start, { easyMaxRpe: file.settings.easy_max_rpe });
   const days = Array.from({ length: 7 }, (_, i) => addDays(w.start, i));
-  const mealDays = days.map((d) => file.meals.filter((m) => m.date === d)).filter((m) => m.length);
+  const skip = pendingDays(file);
+  const mealDays = days.filter((d) => !skip.has(d)).map((d) => file.meals.filter((m) => m.date === d)).filter((m) => m.length);
   const weighIns = file.body.filter((b) => b.weight_kg != null && inWeek(b.date, w)).length;
   const weightEnd = weightAvg7(file, w.end), weightPrev = weightAvg7(file, prev.end);
   return {
@@ -34,6 +35,7 @@ export function weekFacts(file, w) {
     acwr: acwr(file.sessions, w.end, { high: file.settings.acwr_high }),
     strengthSessions: sessions.filter((s) => s.kind === 'strength').length,
     foodDays: mealDays.length,
+    pendingDays: days.filter((d) => skip.has(d)).length,
     kcal: avg(mealDays.map((ms) => ms.reduce((s, m) => s + m.kcal, 0))),
     protein: avg(mealDays.map((ms) => ms.reduce((s, m) => s + (m.protein_g || 0), 0))),
     target: calorieTarget(file, addDays(w.end, 1)),
@@ -66,8 +68,10 @@ export const RULES = [
   },
   (f, x) => (x.foodDays < 4 || x.weighIns < 3) && {
     id: 'data_gaps',
-    title: 'Saisir repas et pesée chaque jour (favoris en un appui, pesée le matin).',
-    why: `${x.foodDays}/7 jours de repas et ${x.weighIns} pesée(s) : trop peu pour un verdict fiable et pour la cible calorique adaptative.`,
+    title: x.pendingDays && x.foodDays + x.pendingDays >= 4 && x.weighIns >= 3
+      ? `Lancer /calorie sur le PC : ${x.pendingDays} jour(s) ont des repas en photo à estimer.`
+      : 'Saisir repas et pesée chaque jour (favoris ou photo en un appui, pesée le matin).',
+    why: `${x.foodDays}/7 jours de repas complets${x.pendingDays ? ` (+${x.pendingDays} à estimer)` : ''} et ${x.weighIns} pesée(s) : trop peu pour un verdict fiable et pour la cible calorique adaptative.`,
   },
   (f, x, t) => t.weight?.verdict?.status === 'behind' && x.kcal != null && x.kcal > x.target.kcal + 150 && {
     id: 'kcal_over',

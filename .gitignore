@@ -1,5 +1,8 @@
-# --- Claude Code workspace: local only, never published ---
-.claude/
+# --- Claude Code workspace: local only, never published (except the /calorie method, see tools/calorie.py) ---
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/calorie/
 
 # --- Personal health data: never published ---
 # data/gym-tracker.json holds FAKE sample data only. Real data lives on Google Drive

@@ -43,9 +43,10 @@ export function buildClaudeExport(file, today) {
   L.push(`- Course cette semaine : ${fmtNum(w.km, 1)} km, ${Math.round(w.minutes)} min, facile ${w.easyShare == null ? '—' : Math.round(w.easyShare * 100) + ' %'} (cible 80 %)`);
   L.push(`- Prochain jour de test : ${nextBenchmark(file, today) ?? '—'}`);
   const days = Array.from({ length: 7 }, (_, i) => daySummary(file, addDays(today, -i - 1)));
-  const logged = days.filter((d) => d.meals.length);
+  const logged = days.filter((d) => d.meals.length && !d.pending), waiting = days.reduce((n, d) => n + d.pending, 0);
   L.push('', '## Nutrition (7 derniers jours)', '');
   L.push(`- Cible : ${c.kcal} kcal (${c.source === 'adaptive' ? `adaptative, maintenance mesurée ${Math.round(c.tdee)} kcal` : 'valeur de départ'}), protéines ${c.protein_g} g`);
+  if (waiting) L.push(`- ${waiting} repas en photo à estimer (/calorie sur le PC) : leurs jours sont exclus des moyennes`);
   L.push(`- Jours saisis : ${logged.length}/7; moyenne ${logged.length ? Math.round(logged.reduce((s, d) => s + d.kcal, 0) / logged.length) : '—'} kcal, ${logged.length ? Math.round(logged.reduce((s, d) => s + d.protein, 0) / logged.length) : '—'} g protéines`);
   const sp = loggingSpeed(file, addDays(today, -7));
   L.push('', '## Vitesse de saisie (7 jours, médiane)', '');
@@ -54,7 +55,7 @@ export function buildClaudeExport(file, today) {
   const json = {
     today, profile: file.profile, settings: file.settings, targets: file.targets,
     sessions: file.sessions.filter((s) => s.date >= since), body: file.body.filter((b) => b.date >= since),
-    meals: file.meals.filter((m) => m.date >= addDays(today, -7)).map(({ id, date, label, kcal, protein_g }) => ({ id, date, label, kcal, protein_g })),
+    meals: file.meals.filter((m) => m.date >= addDays(today, -7)).map(({ id, date, time, label, kcal, protein_g, portion, estimate }) => ({ id, date, time, label, kcal, protein_g, portion, estimated: estimate ? true : undefined })),
   };
   L.push('', '## Données (28 jours)', '', '```json', JSON.stringify(json), '```', '', '_Outil de suivi, pas un avis médical._');
   return L.join('\n');
