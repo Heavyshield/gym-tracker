@@ -31,7 +31,8 @@ ESTIMATES_FILE = 'gym-tracker-estimations.json'
 ESTIMATES_FORMAT = 'gym-tracker-estimations/1'
 PHOTO_FOLDER = 'gym-tracker-photos'
 VERSION = 'calorie/1'  # bump when the estimation method in .claude/skills/calorie/SKILL.md changes
-DEFAULT_LABEL = 'À estimer'
+DEFAULT_LABEL = 'Photo'
+PLACEHOLDER_LABELS = (DEFAULT_LABEL, 'À estimer')  # no name given
 ESTIMATE_KEYS = {'meal_id', 'dish', 'kcal', 'kcal_low', 'kcal_high', 'protein_g', 'items', 'confidence', 'note'}
 NAME_RE = re.compile(r'^(\d{4}-\d{2}-\d{2})_\d{2}h\d{2}_(m-[a-z0-9]+)\.jpg$')
 
@@ -107,7 +108,7 @@ def pending(folder, redo=False):
             continue
         row = {'meal_id': m['id'], 'date': m['date'], 'time': m.get('time'), 'kind': 'reference' if is_reference(m) else 'pending',
                'photo': str(photos[m['id']])}
-        if m.get('label') and m['label'] != DEFAULT_LABEL:
+        if m.get('label') and m['label'] not in PLACEHOLDER_LABELS:
             row['hint'] = m['label']
         if m.get('portion'):
             row['portion'] = m['portion']

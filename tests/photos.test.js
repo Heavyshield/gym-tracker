@@ -61,6 +61,8 @@ export async function photosTests({ test, assert, eq }) {
     eq(m['m-a2'].kcal, 850, 'arrondi à 5'); eq(m['m-a2'].label, 'Lasagnes + salade', 'nom du plat');
     eq(m['m-a2'].protein_g, 41, 'protéines'); eq(m['m-a2'].estimate.kcal_high, 1000, 'fourchette');
     eq(m['m-a3'].label, 'collation', 'nom saisi gardé');
+    const old = base(sample); old.meals[1].label = 'À estimer';
+    eq(mp.applyEstimates(old, est([{ meal_id: 'm-a2', dish: 'Lasagnes', kcal: 800 }])).file.meals[1].label, 'Lasagnes', 'ancien nom par défaut remplacé');
     eq(m['m-a1'].kcal, 700, 'saisi à la main intact');
     eq(m['m-a4'].kcal, 500, 'pesé gardé'); eq(m['m-a4'].estimate.kcal, 560, 'estimation à l’aveugle gardée');
     eq(r.skipped.length, 1, 'estimation invalide signalée');

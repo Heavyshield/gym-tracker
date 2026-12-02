@@ -159,3 +159,4 @@ textarea.export { width: 100%; min-height: 40vh; font: .8rem ui-monospace, monos
 /* meal photo sheet */
 .photo-pick { display: flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; }
 .photo-prev { display: block; width: 100%; max-height: 22vh; object-fit: cover; border-radius: 12px; margin: .5rem 0; }
+.banner button { white-space: nowrap; }

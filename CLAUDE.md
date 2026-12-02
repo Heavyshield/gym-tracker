@@ -50,6 +50,9 @@ user, working copy in the browser, pure-function modules with tests, schema vali
   the adaptive target. Judges: "Repas en photo" median log < 5 s; 5 weighed meals (photo + scale kcal +
   "Pesé": estimated blind, kcal hidden by the tool) median error <= 20 % (Données card); after 4 weeks logged
   vs scale-implied intake within ±10 %.
+  Loop from the home screen (2026-12-02 smoothing): banner "📷 N photos pour Claude → ☁ Envoyer", then
+  "N repas en attente de Claude → ☁ Récupérer" (both = saveDrive; nothing new -> no write). Default name "Photo"
+  (old "À estimer" still replaced). Google re-login with prompt '' (no account picker). Strings fit one line at 375 px.
   Still a candidate ("wake the Claude app" from the phone): share the photo to the Claude app, paste the answer.
 
 ## The user's profile and targets (PRIVATE)

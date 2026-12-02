@@ -56,11 +56,11 @@ Départ : la valeur réglée dans le fichier (calories et protéines). Après 3 
 votre maintenance réelle est mesurée à partir de ce que vous mangez et de l’évolution de votre poids.
 
 ## Photos de repas → calories (sur le PC)
-1. Téléphone : Données → **Enregistrer sur Drive** envoie les photos dans `gym-tracker-photos/AAAA-MM/`, à côté de
-   `gym-tracker.json` sur Drive.
-2. PC (Google Drive pour ordinateur installé) : `/calorie` dans Claude Code, dans ce dossier. Claude regarde chaque
-   photo et écrit ses estimations (plat, kcal, fourchette, protéines) dans `gym-tracker-estimations.json`.
-3. Téléphone : **Enregistrer sur Drive** (ou Ouvrir depuis Drive) : les repas « à estimer » reçoivent leurs valeurs.
+1. Accueil : **☁ Envoyer** (bandeau « 📷 N photos pour Claude ») : les photos partent dans `gym-tracker-photos/AAAA-MM/`,
+   à côté de `gym-tracker.json` sur Drive.
+2. PC (Google Drive pour ordinateur) : `/calorie` dans Claude Code, dans ce dossier. Claude chiffre chaque photo
+   (plat, kcal, fourchette, protéines) dans `gym-tracker-estimations.json`.
+3. Accueil : **☁ Récupérer** (bandeau « N repas en attente de Claude ») : les repas reçoivent leurs valeurs (≈).
 
 Un jour qui a encore un repas à estimer n’entre pas dans les moyennes (maintenance, bilan). Les photos estimées
 partent à la corbeille de Drive après 31 jours (récupérables 30 jours) ; une photo pas encore estimée n’est jamais

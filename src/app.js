@@ -65,6 +65,15 @@ const entryLine = {
 };
 const exName = (id) => F().exercises.find((e) => e.id === id)?.name ?? id;
 
+/** Photo meals, one tap from the home screen: send the photos, later fetch Claude's estimates (same button). */
+function syncBanner(f) {
+  if (f.sample_data || !DRIVE_CLIENT_ID) return '';
+  const unsent = mp.toUpload(f).length, waiting = f.meals.filter(model.isPending).length;
+  if (!unsent && !waiting) return '';
+  const text = unsent ? `📷 ${nb(unsent, 'photo')} pour Claude` : `📷 ${nb(waiting, 'repas')} en attente de Claude`;
+  return `<div class="banner info"><span>${text}</span><button type="button" data-sync ${drive.busy ? 'disabled' : ''}>${drive.busy ? 'Drive…' : unsent ? '☁ Envoyer' : '☁ Récupérer'}</button></div>`;
+}
+
 function renderToday() {
   const f = F(), d = model.daySummary(f, state.day), isToday = state.day === today();
   const c = model.calorieTarget(f, state.day), r = model.loadRatio(f, state.day);
@@ -77,6 +86,7 @@ function renderToday() {
   ${draft ? `<div class="banner"><span>Séance muscu en cours · ${draft.sets.length} série(s)</span><button type="button" data-act="strength">Reprendre</button></div>` : ''}
   ${bench === state.day ? `<div class="banner"><span>Jour de test : 5 km chrono, reps max, poids, tour de taille.</span><button type="button" data-bench>Saisir</button></div>`
     : bench && dayNumber(bench) - dayNumber(state.day) <= 3 ? `<div class="banner info"><span>Jour de test ${fmtDay(bench)} : séance facile ou repos la veille.</span><button type="button" data-bench>Saisir un test</button></div>` : ''}
+  ${syncBanner(f)}
   ${fixes.length ? `<div class="banner info"><span>${fixes.length} objectif(s) à fixer avec vos résultats.</span><button type="button" data-go="progress">Voir</button></div>` : ''}
   <div class="daybar">
     <button class="iconbtn" type="button" data-day="-1" aria-label="Jour précédent">◀</button>
@@ -85,7 +95,7 @@ function renderToday() {
   </div>
   <section class="card">
     <div class="kpis">
-      <div class="kpi"><small>Calories</small><b>${Math.round(d.kcal)} <small>/ ${c.kcal}</small></b>${d.pending ? `<small>+ ${d.pending} à estimer</small>` : ''}
+      <div class="kpi"><small>Calories</small><b>${Math.round(d.kcal)} <small>/ ${c.kcal}</small></b>${d.pending ? `<small>+ ${d.pending} en attente</small>` : ''}
         <div class="meter"><i class="${d.kcal > c.kcal ? 'over' : ''}" style="width:${pct}%"></i></div></div>
       <div class="kpi"><small>Protéines</small><b>${Math.round(d.protein)} <small>/ ${c.protein_g} g</small></b>
         <div class="meter"><i style="width:${Math.min(100, Math.round((d.protein / c.protein_g) * 100))}%"></i></div></div>
@@ -109,21 +119,24 @@ function renderToday() {
     <ul class="entries">
       ${d.sessions.map((s) => `<li><div class="what">${entryLine[s.kind](s)}</div><button class="del" type="button" data-del="sessions:${s.id}" aria-label="Supprimer">✕</button></li>`).join('')}
       ${d.body.map((b) => `<li><div class="what">⚖️ <b>${b.weight_kg ? fmtKg(b.weight_kg) : ''}${b.weight_kg && b.waist_cm ? ' · ' : ''}${b.waist_cm ? fmtNum(b.waist_cm, 1) + ' cm' : ''}</b>${b.benchmark ? '<small>jour de test</small>' : ''}</div><button class="del" type="button" data-del="body:${b.id}" aria-label="Supprimer">✕</button></li>`).join('')}
-      ${d.meals.map((m) => `<li>${m.photo ? `<img data-photo="${m.id}" alt="">` : ''}<div class="what">🍽️ <b>${esc(m.label)}</b><small>${mealLine(m)}</small></div><button class="del" type="button" data-del="meals:${m.id}" aria-label="Supprimer">✕</button></li>`).join('')}
+      ${[...d.meals].sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99')).map((m) => `<li>${m.photo ? `<img data-photo="${m.id}" alt="">` : ''}<div class="what">🍽️ <b>${esc(m.label)}</b><small>${mealLine(m)}</small></div><button class="del" type="button" data-del="meals:${m.id}" aria-label="Supprimer">✕</button></li>`).join('')}
     </ul>
   </section>`;
 }
 
-/** "650 kcal · 40 g protéines", "◌ à estimer · photo sur Drive", "≈ 650 kcal (550-750) · estimé par Claude". */
+/** "12:30 · 650 kcal · 40 g protéines", "◌ en attente de Claude", "≈ 650 kcal (550-750)" (≈ = estimated by Claude). */
 function mealLine(m) {
   const bits = [];
-  if (m.kcal == null) bits.push(`◌ à estimer${m.photo_drive ? ' · photo sur Drive' : m.photo ? ' · photo à envoyer (Enregistrer sur Drive)' : ''}`);
-  else if (m.estimate && !m.weighed) bits.push(`≈ ${Math.round(m.kcal)} kcal${m.estimate.kcal_low != null ? ` (${m.estimate.kcal_low}-${m.estimate.kcal_high})` : ''} · estimé par Claude`);
+  if (m.time) bits.push(m.time);
+  if (m.kcal == null) bits.push(m.photo_drive ? '◌ en attente de Claude' : '◌ photo à envoyer');
+  else if (m.estimate && !m.weighed) bits.push(`≈ ${Math.round(m.kcal)} kcal${m.estimate.kcal_low != null ? ` (${m.estimate.kcal_low}-${m.estimate.kcal_high})` : ''}`);
   else bits.push(`${Math.round(m.kcal)} kcal${m.weighed ? ' pesé' : ''}${m.weighed && m.estimate ? ` · Claude ${m.estimate.kcal}` : ''}`);
   if (m.protein_g != null) bits.push(`${Math.round(m.protein_g)} g protéines`);
   if (m.portion && m.portion !== 'normale') bits.push(`portion ${m.portion}`);
   return bits.join(' · ');
 }
+/** '1 photo' / '2 photos' ('repas' stays the same). */
+const nb = (n, one, many = one.endsWith('s') ? one : `${one}s`) => `${n} ${n > 1 ? many : one}`;
 const hhmm = (d = new Date()) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
 // ---------- sheets ----------
@@ -232,7 +245,7 @@ function sheetMeal({ photoFirst = false } = {}) {
       <input type="file" name="photo" accept="image/*" capture="environment" hidden></label>
     <div id="withPhoto" hidden>
       <img id="photoPrev" class="photo-prev" alt="">
-      <fieldset><legend>Portion (facultatif)</legend><div class="chips">${['petite', 'normale', 'grande'].map((p) => `<button class="chip" type="button" data-portion="${p}" aria-pressed="false">${p}</button>`).join('')}</div></fieldset>
+      <fieldset><legend>Portion</legend><div class="chips">${['petite', 'normale', 'grande'].map((p) => `<button class="chip" type="button" data-portion="${p}" aria-pressed="false">${p}</button>`).join('')}</div></fieldset>
     </div>
     ${favs.length && !photoFirst ? `<fieldset><legend>Favoris · un appui = ajouté</legend><div class="chips">${favs.map((t) =>
       `<button class="chip" type="button" data-fav="${t.id}">${esc(t.label)} <small>${t.kcal} kcal</small></button>`).join('')}</div></fieldset>` : ''}
@@ -241,7 +254,7 @@ function sheetMeal({ photoFirst = false } = {}) {
       <label class="field"><span id="kcalLbl">Calories (kcal)</span><input name="kcal" inputmode="numeric" autocomplete="off" placeholder="650"></label>
       <label class="field"><span>Protéines (g)</span><input name="prot" inputmode="numeric" autocomplete="off" placeholder="40"></label>
     </div>
-    <label class="check" id="weighedRow" hidden><input type="checkbox" name="weighed"> Pesé sur la balance (vérifie les estimations de Claude)</label>
+    <label class="check" id="weighedRow" hidden><input type="checkbox" name="weighed"> Pesé à la balance (test de précision)</label>
     <label class="check"><input type="checkbox" name="fav"> Ajouter aux favoris</label>
     <p class="err" id="mErr"></p>
     <button class="primary" type="button" id="save">Enregistrer</button>`, (s) => {
@@ -261,7 +274,7 @@ function sheetMeal({ photoFirst = false } = {}) {
       $('#withPhoto', s).append($('#mErr', s), $('#save', s)); // photo path: Enregistrer right under the photo
       $('#labelLbl', s).textContent = 'Quoi ? (facultatif)';
       $('[name=label]', s).placeholder = 'pâtes, collation, café…';
-      $('#kcalLbl', s).textContent = 'Calories (vide = Claude estime)';
+      $('#kcalLbl', s).textContent = 'Calories (sinon Claude)';
     };
     if (photoFirst) photo.click(); else $('[name=label]', s).focus();
     $('#save', s).onclick = async () => {
@@ -287,7 +300,7 @@ function sheetMeal({ photoFirst = false } = {}) {
         catch { if (kcal == null) { $('#mErr', s).textContent = 'Photo non gardée (stockage refusé) : entrez les calories.'; return; } }
       }
       commit(model.addEntry(f, 'meals', { id, ...e }).file); s.close();
-      toast(kcal == null ? `${label} · photo gardée, à estimer` : `${label} · ${kcal} kcal`);
+      toast(kcal == null ? '📷 Photo enregistrée · Claude la chiffrera' : `${label} · ${kcal} kcal`);
     };
   });
 }
@@ -606,7 +619,7 @@ const openDrive = () => driveTask(async () => {
   state.w = { data: res.data, dirty: false, base_revision: res.data.revision, name: newest.name, saved_at: null, ...store.driveMeta(newest) };
   store.writeWorking(state.w); drive.newer = false; state.day = today();
   const merged = await mergeEstimates(newest.parents?.[0]);
-  toast(`Ouvert depuis Drive · ${when(newest.modifiedTime)}${merged ? ` · ${merged} repas estimé(s) par Claude` : ''}`);
+  toast(`Ouvert depuis Drive · ${when(newest.modifiedTime)}${merged ? ` · ${nb(merged, 'repas')} chiffré${merged > 1 ? 's' : ''} par Claude` : ''}`);
   if (older.length && confirm(`${all.length} copies de gym-tracker.json sur Drive. La plus récente est ouverte. Mettre les ${older.length} autres à la corbeille de Drive (récupérables 30 jours) ?`)) {
     for (const o of older) await files().trash(o.id);
     toast(`${older.length} ancienne(s) copie(s) à la corbeille`);
@@ -682,12 +695,17 @@ const saveDrive = () => driveTask(async () => {
   let sent = 0;
   try { sent = await uploadPhotos(parent); } catch (e) { toast(`Photos non envoyées (${e.message}) : le fichier est enregistré quand même`); }
   if (store.check(F()).length) { toast('Fichier invalide après fusion : rien n’est enregistré'); return; }
+  if (id && !state.w.dirty) {
+    const waiting = F().meals.filter(model.isPending).length;
+    return toast(waiting ? `Rien de nouveau · lancez /calorie sur le PC (${nb(waiting, 'repas')} en attente)` : 'Déjà à jour sur Drive ✓');
+  }
   const { data, text } = store.prepareSave(state.w);
   const saved = id ? await files().update(id, text) : await files().create(text);
   state.w = { ...state.w, data, dirty: false, base_revision: data.revision, saved_at: new Date().toISOString(), saved_where: 'drive', ...store.driveMeta(saved) };
   store.writeWorking(state.w); drive.newer = false;
   const binned = await cleanPhotos(saved.parents?.[0] ?? parent).catch(() => 0);
-  toast(['Enregistré sur Drive ✓', merged && `${merged} estimé(s) par Claude`, sent && `${sent} photo(s) envoyée(s)`, binned && `${binned} ancienne(s) photo(s) à la corbeille`].filter(Boolean).join(' · '));
+  toast(['Drive ✓', sent && nb(sent, 'photo envoyée', 'photos envoyées'), merged && `${nb(merged, 'repas')} chiffré${merged > 1 ? 's' : ''} par Claude`,
+    binned && `${nb(binned, 'vieille photo', 'vieilles photos')} à la corbeille`].filter(Boolean).join(' · '));
 });
 
 // ---------- Données ----------
@@ -715,9 +733,9 @@ function renderData() {
     <p class="err" id="dErr"></p>
   </section>
   <section class="card"><h2>Repas en photo</h2>
-    <p>${pend.length ? `◌ ${pend.length} repas à estimer` : '✓ Aucun repas à estimer'}${unsent.length ? ` · ${unsent.length} photo(s) à envoyer : « Enregistrer sur Drive »` : ''}</p>
-    <p class="hint">Sur le PC : <code>/calorie</code> dans Claude Code lit les photos sur Drive et écrit ses estimations ; elles arrivent ici au prochain « Enregistrer » ou « Ouvrir depuis Drive ». Les photos estimées partent à la corbeille de Drive après ${mp.KEEP_DAYS} jours.</p>
-    <p>Précision (repas pesés) : ${acc.n ? `écart médian ${Math.round(acc.medianAbsPct * 100)} % sur ${acc.n} repas, Claude ${acc.biasPct >= 0 ? 'au-dessus' : 'en dessous'} de ${Math.abs(Math.round(acc.biasPct * 100))} % en moyenne ${acc.n >= 5 ? (acc.medianAbsPct <= 0.2 ? '<b class="status on">✓ objectif ≤ 20 %</b>' : '<b class="status behind">✗ objectif ≤ 20 %</b>') : `(${5 - acc.n} de plus pour juger)`}` : '<span class="muted">pas encore de repas pesé : photo + calories de la balance + « Pesé »</span>'}</p>
+    <p>${pend.length ? `◌ ${nb(pend.length, 'repas')} en attente de Claude` : '✓ Tout est chiffré'}${unsent.length ? ` · ${nb(unsent.length, 'photo')} à envoyer` : ''}</p>
+    <p class="hint">1. ☁ Envoyer (accueil) · 2. <code>/calorie</code> sur le PC · 3. ☁ Récupérer. Photos chiffrées : corbeille Drive après ${mp.KEEP_DAYS} jours.</p>
+    <p>Précision (repas pesés) : ${acc.n ? `écart médian ${Math.round(acc.medianAbsPct * 100)} % sur ${acc.n} repas, Claude ${acc.biasPct >= 0 ? 'au-dessus' : 'en dessous'} de ${Math.abs(Math.round(acc.biasPct * 100))} % en moyenne ${acc.n >= 5 ? (acc.medianAbsPct <= 0.2 ? '<b class="status on">✓ objectif ≤ 20 %</b>' : '<b class="status behind">✗ objectif ≤ 20 %</b>') : `(${5 - acc.n} de plus pour juger)`}` : '<span class="muted">aucun repas pesé pour l’instant (photo + calories de la balance + « Pesé »)</span>'}</p>
   </section>
   <section class="card"><h2>Copier pour Claude</h2>
     <p class="muted">Résumé (objectifs, charge, nutrition, vitesse de saisie) + 28 jours en JSON. Données personnelles : à coller seulement dans Claude.</p>
@@ -787,7 +805,7 @@ document.addEventListener('click', (ev) => {
     toast('Supprimé', () => commit(model.undoRemove(F(), col, r.removed)));
     if (col === 'meals' && r.removed?.photo) setTimeout(() => { if (!F().meals.some((m) => m.id === id)) deletePhoto(id).catch(() => {}); }, 7000);
   }
-  else if (t.id === 'saveDrive') saveDrive();
+  else if (t.id === 'saveDrive' || t.hasAttribute('data-sync')) saveDrive();
   else if (t.id === 'openDrive') openDrive();
   else if (t.dataset.act === undefined && t.dataset.bench !== undefined) sheetBenchmark();
   else if (t.dataset.fix) sheetFix(t.dataset.fix);

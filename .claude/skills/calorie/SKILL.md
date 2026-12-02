@@ -25,12 +25,14 @@ edit gym-tracker.json (the phone may hold unsaved changes) and never copy a phot
    `{"meal_id", "dish", "kcal", "kcal_low", "kcal_high", "protein_g", "items": [{"name", "grams", "kcal"}], "confidence": "haute|moyenne|basse", "note"}`
    (`dish` short French name, <= 40 chars, e.g. "Pâtes bolognaise + parmesan"). The tool refuses the whole batch
    on any error: fix and rerun.
-4. `python tools/calorie.py report`, then answer in French, short:
-   - one line per meal: date heure · plat · ≈ kcal (fourchette) · protéines
-   - total per day where that completes the day (the app only counts complete days)
-   - precision on weighed meals (n, median error, bias, "✓/✗ objectif ≤ 20 %" once n >= 5)
-   - `frequent_dishes` (>= 3 times): propose making it a favourite with that kcal (the user decides)
-   - then: "Sur le téléphone : Données → Enregistrer sur Drive (ou Ouvrir depuis Drive) pour récupérer les estimations."
+4. `python tools/calorie.py report`, then answer in French, nothing else (no method talk, no plan recap):
+   - a table: heure · plat · ≈ kcal (fourchette) · protéines, one row per photo
+   - one line of doubt only when a range is ±40 % or a photo was skipped (what would make it sharper, e.g.
+     "une fourchette dans le cadre")
+   - precision line only when there are weighed meals (n, median error, bias, "✓/✗ ≤ 20 %" once n >= 5)
+   - `frequent_dishes` (>= 3 times): one line proposing it as a favourite with that kcal (the user decides)
+   - last line, always: "Sur le téléphone : ☁ Récupérer (accueil)."
+   Waiting uploads only: "N photo(s) encore sur le téléphone : ☁ Envoyer (accueil), puis relancez /calorie."
 
 ## Method calorie/1 (keep it identical every time: consistency matters more than perfection)
 

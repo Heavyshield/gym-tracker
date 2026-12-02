@@ -10,7 +10,9 @@ import { isoNow, isPending } from './model.js';
 export const PHOTO_FOLDER = 'gym-tracker-photos';
 export const ESTIMATES_FILE = 'gym-tracker-estimations.json';
 export const ESTIMATES_FORMAT = 'gym-tracker-estimations/1';
-export const DEFAULT_LABEL = 'À estimer';
+export const DEFAULT_LABEL = 'Photo';
+/** Names that only mean "no name given": replaced by Claude's dish name ('À estimer' = before 2026-12-02). */
+export const PLACEHOLDER_LABELS = [DEFAULT_LABEL, 'À estimer'];
 /** Photos stay on Drive this many days after the meal once they are no longer needed. */
 export const KEEP_DAYS = 31;
 
@@ -73,7 +75,7 @@ export function applyEstimates(file, est, { now = new Date() } = {}) {
     if (isPending(m)) {
       m.kcal = estimate.kcal;
       if (m.protein_g == null && estimate.protein_g != null) m.protein_g = estimate.protein_g;
-      if (m.label === DEFAULT_LABEL && estimate.dish) m.label = estimate.dish;
+      if (PLACEHOLDER_LABELS.includes(m.label) && estimate.dish) m.label = estimate.dish;
       next.changelog.push({ date: isoNow(now), action: 'edit', target: `meals/${m.id}`, field: 'kcal', old: null, new: m.kcal, author: 'claude', note: `estimation photo ${estimate.version}` });
     }
     m.estimate = estimate;

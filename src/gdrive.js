@@ -33,7 +33,7 @@ export async function signIn(clientId) {
       callback: (r) => (r.error ? reject(new Error(`connexion refusée : ${r.error}`)) : resolve({ token: r.access_token, expires: Date.now() + (Number(r.expires_in) - 60) * 1000 })),
       error_callback: (e) => reject(new Error(e?.type === 'popup_closed' ? 'fenêtre Google fermée' : 'connexion Google impossible')),
     });
-    client.requestAccessToken();
+    client.requestAccessToken({ prompt: '' }); // '' = no account picker once the user has agreed
   });
 }
 
