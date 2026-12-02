@@ -676,8 +676,12 @@ async function cleanPhotos(parent) {
   return n;
 }
 
+/** The sample (fictional person) must never replace the user's file by accident. */
+const sampleGuard = () => !F().sample_data || confirm('Ce sont les données d’exemple (personne fictive), pas les vôtres.\n\nOK = les enregistrer quand même.\nAnnuler = rien n’est enregistré ; puis « Ouvrir depuis Drive » pour charger votre fichier.');
+
 const saveDrive = () => driveTask(async () => {
   if (store.check(F()).length) { toast('Fichier invalide : rien n’est enregistré'); return; }
+  if (!sampleGuard()) return toast('Rien n’a été enregistré');
   await ensureLogin();
   let id = state.w.drive_id, meta = null;
   if (id) {
@@ -758,6 +762,7 @@ async function onOpenFile(input) {
 async function onSave() {
   const errs = store.check(F());
   if (errs.length) { $('#dErr').innerHTML = 'Fichier invalide, rien n’est enregistré :<br>' + errs.slice(0, 8).map(esc).join('<br>'); return; }
+  if (!sampleGuard()) return toast('Rien n’a été enregistré');
   const { data, text } = store.prepareSave(state.w);
   const how = await store.saveOut(text);
   if (how === 'cancelled') return toast('Enregistrement annulé');
