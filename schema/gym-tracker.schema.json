@@ -16,6 +16,7 @@
       "required": ["sex", "height_cm", "start_date", "goal_date"],
       "additionalProperties": false,
       "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
         "sex": { "enum": ["m", "f"] },
         "height_cm": { "type": "number", "exclusiveMinimum": 0 },
         "birth_date": { "type": "string", "format": "date" },

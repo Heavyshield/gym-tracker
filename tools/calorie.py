@@ -6,14 +6,17 @@ mirrors that folder on this PC. This tool NEVER edits gym-tracker.json (the phon
 it writes gym-tracker-estimations.json next to it, and the app merges that file into the meals still
 "à estimer" on its next "Enregistrer / Ouvrir depuis Drive".
 
-  python tools/calorie.py where              # which Drive folder is used
+  python tools/calorie.py where              # which Drive folder(s) are used, and whose file each holds
   python tools/calorie.py pending            # JSON: photos Claude must look at (weighed meals: kcal hidden)
   python tools/calorie.py add FILE.json      # store Claude's estimates (list of objects, see ESTIMATE_KEYS)
   python tools/calorie.py report             # accuracy on weighed meals, what is waiting, frequent dishes
-  python tools/calorie.py selftest           # runs on a temporary folder with fictional data
+  python tools/calorie.py selftest           # runs on temporary folders with fictional data
 
-Folder: --dir PATH, or env GT_DRIVE_DIR, else the newest gym-tracker.json under "Mon Drive" / "My Drive"
-on any drive letter (Google Drive for desktop).
+Several people, one PC: every gym-tracker.json found is handled (each Google account added to Google Drive for
+desktop gets its own drive letter). Each estimate goes next to the file that holds its meal (meal ids are unique).
+Folders: --dir PATH, or env GT_DRIVE_DIR (several separated by ";"), else every gym-tracker.json under
+"Mon Drive" / "My Drive" on any drive letter, 3 levels deep. Sample files (sample_data: true) are skipped, and
+the same file seen twice (shared folder + shortcut) is kept once.
 """
 import argparse
 import json
@@ -44,11 +47,24 @@ def now_iso():
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def find_dir(explicit=None):
-    if explicit:
-        return Path(explicit)
-    if os.environ.get('GT_DRIVE_DIR'):
-        return Path(os.environ['GT_DRIVE_DIR'])
+def read_json(p):
+    try:
+        return json.loads(p.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def who(folder):
+    """Whose file: profile.name, else the folder path."""
+    data = read_json(folder / DATA_FILE) or {}
+    return (data.get('profile') or {}).get('name') or str(folder)
+
+
+def find_dirs(explicit=None):
+    """Every folder holding a real gym-tracker.json, newest first."""
+    given = explicit or os.environ.get('GT_DRIVE_DIR')
+    if given:
+        return [Path(x) for x in given.split(';') if x.strip()]
     found = []
     for letter in string.ascii_uppercase[3:] + 'C':
         for top in ('Mon Drive', 'My Drive'):
@@ -57,9 +73,18 @@ def find_dir(explicit=None):
                 continue
             for depth in ('', '*/', '*/*/', '*/*/*/'):
                 found += [p for p in root.glob(f'{depth}{DATA_FILE}') if p.is_file()]
-    if not found:
+    out, seen = [], set()
+    for p in sorted(found, key=lambda p: p.stat().st_mtime, reverse=True):
+        data = read_json(p)
+        if not data or data.get('format') != 'gym-tracker/1' or data.get('sample_data'):
+            continue
+        key = json.dumps([data.get('profile'), [m.get('id') for m in data.get('meals', [])[:20]]], sort_keys=True)
+        if key not in seen:  # same file reached twice (shared folder + shortcut, two accounts)
+            seen.add(key)
+            out.append(p.parent)
+    if not out:
         sys.exit(f'{DATA_FILE} introuvable sur Google Drive pour ordinateur : --dir CHEMIN ou GT_DRIVE_DIR')
-    return max(found, key=lambda p: p.stat().st_mtime).parent
+    return out
 
 
 def load(folder):
@@ -158,6 +183,40 @@ def add(folder, rows):
     return len(rows), len(keep)
 
 
+def pending_all(folders, redo=False):
+    todo, waiting, dirs = [], [], []
+    for f in folders:
+        p, name = pending(f, redo), who(f)
+        dirs.append({'dir': str(f), 'who': name})
+        todo += [{**x, 'who': name} for x in p['todo']]
+        waiting += [{**x, 'who': name} for x in p['waiting_upload']]
+    return {'version': VERSION, 'dirs': dirs, 'todo': todo, 'waiting_upload': waiting}
+
+
+def add_all(folders, rows):
+    """Route each estimate to the folder whose file holds its meal; check everything before writing anything."""
+    home = {}
+    for f in folders:
+        data, _ = load(f)
+        for m in data['meals']:
+            home.setdefault(m['id'], f)
+    problems = {}
+    for r in rows:
+        f = home.get(r.get('meal_id'))
+        errs = check_estimate(r, {m['id']: m for m in load(f)[0]['meals']}) if f else ['repas inconnu (aucun fichier)']
+        if errs:
+            problems[r.get('meal_id', '?')] = errs
+    if problems:
+        sys.exit('Rien écrit. ' + '; '.join(f'{k}: {", ".join(v)}' for k, v in problems.items()))
+    out = []
+    for f in folders:
+        mine = [r for r in rows if home[r['meal_id']] == f]
+        if mine:
+            n, kept = add(f, mine)
+            out.append((f, n, kept))
+    return out
+
+
 def report(folder):
     data, est = load(folder)
     by_id = {e['meal_id']: e for e in est['estimates']}
@@ -175,6 +234,7 @@ def report(folder):
             dishes.setdefault(name.lower(), []).append(m.get('kcal') or by_id[m['id']]['kcal'])
     return {
         'dir': str(folder),
+        'who': who(folder),
         'pending_in_file': sum(1 for m in data['meals'] if is_pending(m)),
         'estimated_not_merged': sum(1 for e in est['estimates'] if e['meal_id'] in {m['id'] for m in data['meals'] if is_pending(m)}),
         'still_to_estimate': len(pending(folder)['todo']),
@@ -229,6 +289,22 @@ def selftest():
         assert est['format'] == ESTIMATES_FORMAT and all(e['version'] == VERSION for e in est['estimates'])
         r = report(d)
         assert r['accuracy']['n'] == 1 and r['accuracy']['median_abs_pct'] == 12.0 and r['accuracy']['pass'] is None, r
+        # a second person on the same PC: estimates are routed by meal id, a bad row blocks both files
+        e = Path(t) / 'other'
+        (e / PHOTO_FOLDER / '2027-01').mkdir(parents=True)
+        (e / DATA_FILE).write_text(json.dumps({'format': 'gym-tracker/1', 'profile': {'name': 'Sam'},
+            'meals': [{'id': 'm-u1', 'date': '2027-01-10', 'time': '19:00', 'label': DEFAULT_LABEL, 'photo': True}]}), encoding='utf-8')
+        (e / PHOTO_FOLDER / '2027-01' / '2027-01-10_19h00_m-u1.jpg').write_bytes(b'\xff\xd8fake')
+        p = pending_all([d, e])
+        assert [(x['meal_id'], x['who']) for x in p['todo']] == [('m-t2', str(d)), ('m-u1', 'Sam')], p
+        try:
+            add_all([d, e], [{'meal_id': 'm-u1', 'kcal': 400}, {'meal_id': 'm-zz', 'kcal': 1}])
+            raise AssertionError('repas inconnu accepté')
+        except SystemExit:
+            assert not (e / ESTIMATES_FILE).exists(), 'rien écrit si une ligne est fausse'
+        res = add_all([d, e], [{'meal_id': 'm-u1', 'kcal': 400}, {'meal_id': 'm-t2', 'kcal': 150}])
+        assert [(f, n) for f, n, _ in res] == [(d, 1), (e, 1)], res
+        assert pending_all([d, e])['todo'] == [], 'les deux fichiers sont à jour'
     print('selftest OK')
 
 
@@ -241,19 +317,20 @@ def main():
     a = ap.parse_args()
     if a.cmd == 'selftest':
         return selftest()
-    folder = find_dir(a.dir)
+    folders = find_dirs(a.dir)
     if a.cmd == 'where':
-        print(folder)
+        for f in folders:
+            print(f'{f}  ({who(f)})')
     elif a.cmd == 'pending':
-        print(json.dumps(pending(folder, a.redo), indent=2, ensure_ascii=False))
+        print(json.dumps(pending_all(folders, a.redo), indent=2, ensure_ascii=False))
     elif a.cmd == 'add':
         if not a.file:
             sys.exit('add FICHIER.json')
         rows = json.loads(Path(a.file).read_text(encoding='utf-8'))
-        n, kept = add(folder, rows if isinstance(rows, list) else rows['estimates'])
-        print(f'{n} estimation(s) écrite(s) dans {folder / ESTIMATES_FILE} ({kept} en attente de fusion par l’app)')
+        for f, n, kept in add_all(folders, rows if isinstance(rows, list) else rows['estimates']):
+            print(f'{n} estimation(s) écrite(s) dans {f / ESTIMATES_FILE} ({kept} en attente de fusion par l’app)')
     elif a.cmd == 'report':
-        print(json.dumps(report(folder), indent=2, ensure_ascii=False))
+        print(json.dumps([report(f) for f in folders], indent=2, ensure_ascii=False))
 
 
 if __name__ == '__main__':

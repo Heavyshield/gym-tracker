@@ -249,3 +249,24 @@ export function loggingSpeed(file, fromDay = '0000-01-01') {
   const med = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; };
   return Object.fromEntries(Object.entries(buckets).map(([k, v]) => [k, { n: v.length, median_ms: med(v), max_ms: v.length ? Math.max(...v) : null, over_30s: v.filter((x) => x > 30000).length }]));
 }
+
+/** A new person's own file: profile + settings, targets "à fixer" (weight, waist, 5 km: proposed after the first
+ *  test day), the generic exercise list passed in, no entries. First test day one week after `today`.
+ *  Starting calories / protein: Mifflin x 1.55 and 1.6 g/kg when weight and birth date are known, else a plain
+ *  default; the adaptive target replaces them after 3 weeks of logging. */
+export function blankFile({ name, sex, height_cm, birth_date, weight_kg, goal_date, today, exercises = [], now = new Date() }) {
+  const round = (x, step) => Math.round(x / step) * step;
+  const kcal = weight_kg && birth_date ? round(mifflin(sex, weight_kg, height_cm, ageOn(birth_date, today)) * 1.55, 50) : sex === 'f' ? 2000 : 2500;
+  const goal = goal_date || addDays(today, 182);
+  const target = (id, label, metric, unit, tolerance) =>
+    ({ id, label, metric, unit, direction: 'down', start: { date: today, value: null }, target: { date: goal, value: null }, tolerance });
+  const file = {
+    format: FORMAT, schema_version: 1, revision: 0, updated_at: isoNow(now), sample_data: false,
+    profile: { ...(name ? { name } : {}), sex, height_cm, ...(birth_date ? { birth_date } : {}), start_date: today, goal_date: goal },
+    settings: { easy_max_rpe: 4, acwr_high: 1.3, benchmark: { anchor: addDays(today, 7), every_days: 28 },
+      nutrition: { kcal_start: kcal, protein_g: weight_kg ? round(weight_kg * 1.6, 5) : sex === 'f' ? 100 : 140, activity_factor: 1.55, max_deficit_kcal: 750 } },
+    targets: [target('poids', 'Poids', 'weight_kg', 'kg', 0.5), target('taille', 'Tour de taille', 'waist_cm', 'cm', 1), target('5km', '5 km', 'run_5k_s', 's', 15)],
+    exercises: structuredClone(exercises), sessions: [], body: [], meals: [], meal_templates: [], changelog: [],
+  };
+  return weight_kg ? addEntry(file, 'body', { date: today, weight_kg }, { now: now.getTime() }).file : file;
+}

@@ -54,6 +54,11 @@ user, working copy in the browser, pure-function modules with tests, schema vali
   "N repas en attente de Claude → ☁ Récupérer" (both = saveDrive; nothing new -> no write). Default name "Photo"
   (old "À estimer" still replaced). Google re-login with prompt '' (no account picker). Strings fit one line at 375 px.
   Still a candidate ("wake the Claude app" from the phone): share the photo to the Claude app, paste the answer.
+- [x] Second person on the same PC (2026-12-03): Données "Commencer mon propre fichier" (model.blankFile: profile
+  incl. optional `name`, targets weight / waist / 5 km "à fixer", first test day +7 days, generic exercises from
+  the sample, no entries) saved to THEIR Google Drive. /calorie handles every real gym-tracker.json found (each
+  Google account in Drive for desktop = its own drive letter; sample files skipped, duplicates kept once) and routes
+  each estimate by meal id. The sample is NEVER saved (alert, no "OK anyway": it replaced a real file twice).
 
 ## The user's profile and targets (PRIVATE)
 Read `private/profile.md` first if it exists (git-ignored): agreed targets, equipment, schedule, body data.
@@ -90,7 +95,8 @@ tests/                browser tests (open /tests/), expected.json from tests/com
 ```
 
 ## Data file (gym-tracker.json, the contract)
-`{ format: "gym-tracker/1", schema_version: 1, revision, updated_at, sample_data, profile, settings, targets[],
+`{ format: "gym-tracker/1", schema_version: 1, revision, updated_at, sample_data, profile {name?, sex, height_cm,
+birth_date?, start_date, goal_date}, settings, targets[],
 exercises[], sessions[], body[], meals[], meal_templates[], changelog[] }`
 - `revision` +1 on every write (the app does it on Enregistrer; Claude does it when editing). Opening an older
   revision or over unsaved changes asks first.

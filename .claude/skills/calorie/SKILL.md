@@ -12,7 +12,8 @@ edit gym-tracker.json (the phone may hold unsaved changes) and never copy a phot
 
 ## Steps
 
-1. `python tools/calorie.py pending` (from the project folder). It finds the Drive folder (Google Drive for desktop)
+1. `python tools/calorie.py pending` (from the project folder). It finds every Drive folder holding a real
+   gym-tracker.json (Google Drive for desktop; one per person when several Google accounts are added, `dirs`)
    and prints `todo` (photos to estimate) and `waiting_upload` (photos still only on the phone: tell the user to
    tap "Enregistrer sur Drive" on that device). Empty `todo` -> say so and stop.
 2. For each `todo` item, Read the `photo` path and estimate it (method below). `hint` is the word the user typed
@@ -21,12 +22,14 @@ edit gym-tracker.json (the phone may hold unsaved changes) and never copy a phot
    with exactly the same method. Do not open gym-tracker.json or the app data to look it up: that would void the
    accuracy check.
 3. Write all estimates as a JSON list to a file in your scratchpad, then
-   `python tools/calorie.py add <that file>`. One object per meal:
+   `python tools/calorie.py add <that file>` (one file for everybody: each estimate is routed to the file that holds
+   its meal). One object per meal:
    `{"meal_id", "dish", "kcal", "kcal_low", "kcal_high", "protein_g", "items": [{"name", "grams", "kcal"}], "confidence": "haute|moyenne|basse", "note"}`
    (`dish` short French name, <= 40 chars, e.g. "Pâtes bolognaise + parmesan"). The tool refuses the whole batch
    on any error: fix and rerun.
 4. `python tools/calorie.py report`, then answer in French, nothing else (no method talk, no plan recap):
-   - a table: heure · plat · ≈ kcal (fourchette) · protéines, one row per photo
+   - a table: heure · plat · ≈ kcal (fourchette) · protéines, one row per photo; with several `dirs`, a first column
+     "qui" (`who`: the profile name, else the folder) and rows grouped per person
    - one line of doubt only when a range is ±40 % or a photo was skipped (what would make it sharper, e.g.
      "une fourchette dans le cadre")
    - precision line only when there are weighed meals (n, median error, bias, "✓/✗ ≤ 20 %" once n >= 5)

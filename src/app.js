@@ -82,7 +82,7 @@ function renderToday() {
   const pct = Math.min(100, Math.round((d.kcal / c.kcal) * 100));
   const favs = model.templatesByUse(f, state.day).slice(0, 8);
   return `
-  ${f.sample_data ? `<div class="banner info"><span>Données d’exemple. Ouvrez votre gym-tracker.json.</span><button type="button" data-go="data">Ouvrir</button></div>` : ''}
+  ${f.sample_data ? `<div class="banner info"><span>Données d’exemple (fictives).</span><button type="button" data-go="data">Mon fichier</button></div>` : ''}
   ${draft ? `<div class="banner"><span>Séance muscu en cours · ${draft.sets.length} série(s)</span><button type="button" data-act="strength">Reprendre</button></div>` : ''}
   ${bench === state.day ? `<div class="banner"><span>Jour de test : 5 km chrono, reps max, poids, tour de taille.</span><button type="button" data-bench>Saisir</button></div>`
     : bench && dayNumber(bench) - dayNumber(state.day) <= 3 ? `<div class="banner info"><span>Jour de test ${fmtDay(bench)} : séance facile ou repos la veille.</span><button type="button" data-bench>Saisir un test</button></div>` : ''}
@@ -231,6 +231,42 @@ function sheetBody() {
       if (kg != null) e.weight_kg = kg; if (waist != null) e.waist_cm = waist;
       if ($('[name=bench]', s).checked) e.benchmark = true;
       commit(model.addEntry(F(), 'body', e).file); s.close(); toast('Pesée enregistrée');
+    };
+  });
+}
+
+// A new person (other device, own Google account): empty file of their own, targets "à fixer", saved to THEIR Drive.
+function sheetNewFile() {
+  let sex = null;
+  openSheet(`${head('Mon propre fichier')}
+    <p class="hint">Fichier vide à votre nom. Les objectifs se fixent après le premier jour de test (dans 7 jours).</p>
+    <label class="field"><span>Prénom (facultatif, pour /calorie)</span><input name="name" autocomplete="off" maxlength="40" placeholder="Prénom"></label>
+    <fieldset><legend>Sexe</legend><div class="chips">${[['f', 'Femme'], ['m', 'Homme']].map(([v, l]) => `<button class="chip" type="button" data-sex="${v}" aria-pressed="false">${l}</button>`).join('')}</div></fieldset>
+    <div class="row2">
+      <label class="field"><span>Taille (cm)</span><input name="height" inputmode="numeric" autocomplete="off" placeholder="170"></label>
+      <label class="field"><span>Poids (kg, facultatif)</span><input name="kg" inputmode="decimal" autocomplete="off" placeholder="70,0"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Naissance (facultatif)</span><input name="birth" type="date"></label>
+      <label class="field"><span>Date objectif</span><input name="goal" type="date" value="${addDays(today(), 182)}"></label>
+    </div>
+    <p class="err" id="nErr"></p>
+    <button class="primary" type="button" id="save">Créer mon fichier</button>`, (s) => {
+    $$('[data-sex]', s).forEach((b) => (b.onclick = () => { sex = b.dataset.sex; $$('[data-sex]', s).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }));
+    $('#save', s).onclick = async () => {
+      const height = parseNumber($('[name=height]', s).value), kg = parseNumber($('[name=kg]', s).value);
+      const birth = $('[name=birth]', s).value || undefined, goal = $('[name=goal]', s).value;
+      const err = !sex ? 'Femme ou homme ?' : !(height >= 100 && height <= 230) ? 'Taille en cm (ex. 170).'
+        : kg != null && (kg < 30 || kg > 250) ? 'Poids improbable : vérifiez la virgule.' : !goal || goal <= today() ? 'Date objectif dans le futur.' : '';
+      if (err) { $('#nErr', s).textContent = err; return; }
+      if (!F().sample_data && !confirm('Remplacer le fichier affiché sur cet appareil par un fichier vide ?\n\nLe fichier déjà sur Drive n’est pas touché.')) return;
+      const sample = await (await fetch(`data/${store.FILE_NAME}`, { cache: 'no-store' })).json();
+      const data = model.blankFile({ name: $('[name=name]', s).value.trim() || undefined, sex, height_cm: height, birth_date: birth, weight_kg: kg ?? undefined, goal_date: goal, today: today(), exercises: sample.exercises });
+      const errs = store.check(data);
+      if (errs.length) { $('#nErr', s).textContent = errs[0]; return; }
+      state.w = { data, dirty: true, base_revision: 0, name: null, saved_at: null };
+      store.writeWorking(state.w); s.close(); state.tab = 'data'; render();
+      toast('Fichier créé · « Enregistrer sur Drive » avec votre compte');
     };
   });
 }
@@ -676,8 +712,12 @@ async function cleanPhotos(parent) {
   return n;
 }
 
-/** The sample (fictional person) must never replace the user's file by accident. */
-const sampleGuard = () => !F().sample_data || confirm('Ce sont les données d’exemple (personne fictive), pas les vôtres.\n\nOK = les enregistrer quand même.\nAnnuler = rien n’est enregistré ; puis « Ouvrir depuis Drive » pour charger votre fichier.');
+/** The sample (fictional person) is never saved: a confirm was not enough (it replaced a real file twice). */
+const sampleGuard = () => {
+  if (!F().sample_data) return true;
+  alert('Ce sont les données d’exemple (personne fictive) : elles ne sont jamais enregistrées.\n\nVotre fichier : « Ouvrir depuis Drive ».\nPremière fois : « Commencer mon propre fichier ».');
+  return false;
+};
 
 const saveDrive = () => driveTask(async () => {
   if (store.check(F()).length) { toast('Fichier invalide : rien n’est enregistré'); return; }
@@ -735,6 +775,8 @@ function renderData() {
       <input type="file" id="openFile" accept=".json,application/json" hidden></label>
     ${DRIVE_CLIENT_ID ? '</details>' : ''}
     <p class="err" id="dErr"></p>
+    ${f.sample_data ? '<p class="hint">Première fois ? Créez votre propre fichier, puis enregistrez-le sur votre Drive.</p>' : ''}
+    <button class="${f.sample_data ? 'primary' : 'secondary'}" type="button" id="newFile">Commencer mon propre fichier</button>
   </section>
   <section class="card"><h2>Repas en photo</h2>
     <p>${pend.length ? `◌ ${nb(pend.length, 'repas')} en attente de Claude` : '✓ Tout est chiffré'}${unsent.length ? ` · ${nb(unsent.length, 'photo')} à envoyer` : ''}</p>
@@ -815,6 +857,7 @@ document.addEventListener('click', (ev) => {
   else if (t.dataset.act === undefined && t.dataset.bench !== undefined) sheetBenchmark();
   else if (t.dataset.fix) sheetFix(t.dataset.fix);
   else if (t.id === 'saveFile') onSave();
+  else if (t.id === 'newFile') sheetNewFile();
   else if (t.id === 'copyClaude') onCopyClaude();
 });
 document.addEventListener('change', (ev) => {

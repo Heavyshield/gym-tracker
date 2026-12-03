@@ -66,6 +66,15 @@ Un jour qui a encore un repas à estimer n’entre pas dans les moyennes (mainte
 partent à la corbeille de Drive après 31 jours (récupérables 30 jours) ; une photo pas encore estimée n’est jamais
 supprimée.
 
+## Une deuxième personne (même PC)
+1. Sur son appareil : Données → **Commencer mon propre fichier** (prénom, sexe, taille ; objectifs « à fixer » au
+   premier jour de test), puis **Enregistrer sur Drive** avec SON compte Google.
+2. Sur le PC : Google Drive pour ordinateur → Paramètres → **Ajouter un compte** (son Drive a sa propre lettre).
+3. Un seul `/calorie` chiffre les photos des deux fichiers ; chaque estimation va à côté du bon fichier.
+
+Si l’écran de consentement OAuth du client Google est en mode « Test », ajoutez son adresse Gmail aux utilisateurs
+test. Les données d’exemple ne sont jamais enregistrées.
+
 ## Vérifier les calculs
 `python tests/compute_expected.py` (implémentation indépendante en Python) puis `/tests/` dans le navigateur.
 Exemples publiés reproduits : Epley 100 kg × 5 = 116,7 kg ; Riegel 5 km en 25:00 → 10 km en 52:07.

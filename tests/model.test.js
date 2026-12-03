@@ -126,4 +126,20 @@ export async function modelTests({ test, assert, eq }) {
     const json = JSON.parse(t.split('```json\n')[1].split('\n```')[0]);
     eq(json.today, '2026-11-28', 'JSON'); assert(json.sessions.every((s) => s.date >= '2026-10-31'), '28 jours');
   });
+  await test('Fichier vierge (autre personne) : valide, objectifs à fixer, test dans 7 jours, calories à la main', () => {
+    // Fictional: woman, 165 cm, 65 kg, born 1995-03-10, on 2027-01-10 -> 31 years.
+    // Mifflin = 10x65 + 6.25x165 - 5x31 - 161 = 1365.25 ; x1.55 = 2116.1 -> 2100 ; protein 65 x 1.6 = 104 -> 105.
+    const f = model.blankFile({ name: 'Sam', sex: 'f', height_cm: 165, birth_date: '1995-03-10', weight_kg: 65, goal_date: '2027-07-01',
+      today: '2027-01-10', exercises: sample.exercises, now: new Date('2027-01-10T08:00:00Z') });
+    eq(check(f).length, 0, 'schéma + contrôles');
+    eq(f.sample_data, false, 'pas un exemple'); eq(f.profile.name, 'Sam', 'prénom');
+    eq(f.settings.nutrition.kcal_start, 2100, 'kcal'); eq(f.settings.nutrition.protein_g, 105, 'protéines');
+    eq(f.settings.benchmark.anchor, '2027-01-17', 'jour de test');
+    assert(f.targets.every((t) => t.start.value === null && t.target.value === null && t.target.date === '2027-07-01'), 'à fixer');
+    eq(f.body.length, 1, 'pesée du jour'); eq(f.sessions.length + f.meals.length + f.meal_templates.length, 0, 'vide');
+    eq(f.exercises.length, sample.exercises.length, 'exercices');
+    const bare = model.blankFile({ sex: 'm', height_cm: 180, today: '2027-01-10' });
+    eq(check(bare).length, 0, 'sans facultatifs'); eq(bare.settings.nutrition.kcal_start, 2500, 'kcal par défaut');
+    eq(bare.profile.goal_date, addDays('2027-01-10', 182), 'objectif à 6 mois'); assert(!('name' in bare.profile), 'pas de prénom vide');
+  });
 }
